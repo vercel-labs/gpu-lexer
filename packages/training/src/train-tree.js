@@ -163,7 +163,10 @@ export async function trainTree(options = {}) {
     miningShard: options.miningShard ?? fileURLToPath(new URL("../data/generated/shards/mining.jsonl.gz", import.meta.url)),
     output: options.output ?? runsRoot,
   };
-  config.initialIsBaseline = Boolean(initial && config.fixedBaseline?.runId === initial.metadata.runId);
+  // The baseline's deployed metrics describe epoch zero only at its own bit
+  // width; a run at another width evaluates its quantized starting point.
+  config.initialIsBaseline = Boolean(initial && config.fixedBaseline?.runId === initial.metadata.runId &&
+    (initial.metadata.quantization?.bits ?? 6) === config.weightBits);
   if (!Number.isFinite(config.boundaryLossMultiplier) || config.boundaryLossMultiplier < 1) {
     throw new RangeError("boundary loss multiplier must be at least 1");
   }

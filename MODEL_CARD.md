@@ -2,7 +2,7 @@
 
 ## Model
 
-The package embeds checkpoint `20261117T071411.182Z`, a format-9 hierarchical tree classifier with 32 hidden channels and a 176-unit classifier. It has 50,969 training parameters; the browser projection retains 50,681 reachable int6 weights (38,011 packed bytes). The full minified JavaScript package, including shader and weights, is 30.28 KiB (31,011 bytes) with Brotli compression.
+The package embeds checkpoint `20261202T142052.236Z`, a format-9 hierarchical tree classifier with 32 hidden channels and a 176-unit classifier. It has 50,969 training parameters; the browser projection retains 50,681 reachable int5 weights (31,676 packed bytes). The full minified JavaScript package, including shader and weights, is 24.63 KiB (25,218 bytes) with Brotli compression.
 
 The model receives no language ID. It predicts one of nine visual labels for each mechanically split source part: plain, comment, string, number, keyword, type, function, constant, or operator. It also learns auxiliary lexical states used internally by the classifier.
 
@@ -22,10 +22,10 @@ The promoted run saw 6,357,620 prepared training parts per natural corpus pass, 
 
 ## Evaluation
 
-The promoted deployed-int6 checkpoint scores:
+The promoted deployed-int5 checkpoint scores:
 
-- 89.89% per-part agreement with normalized Shiki labels
-- 84.28% styled macro F1
+- 90.19% per-part agreement with normalized Shiki labels
+- 84.01% styled macro F1
 - 724,666 verification parts across 1,929 files, with 481,512 supervised parts
 
 These figures come from the held-out verification corpus recorded in the checkpoint. Accuracy is dominated by the natural part distribution and is not equal across languages or classes. The website's Top-25 weighted agreement is a separate GitHub-popularity-weighted comparison and must not be substituted for the checkpoint score.
@@ -61,8 +61,8 @@ The website comparison regenerates Shiki labels with the current taxonomy for ev
 
 ## Reproducibility
 
-`packages/training/active/` contains compact metadata, exact float weights, and exact deployed int6 weights for the promoted checkpoint. The metadata records tensor layout, feature/tokenizer versions, language objective, verification digest, class order, and quantization scales. Generated corpora remain local and can be reconstructed from the pinned manifest with `pnpm --filter @gpu-lexer/training corpus:prepare`.
+`packages/training/active/` contains compact metadata, exact float weights, and exact deployed int5 weights for the promoted checkpoint. The metadata records tensor layout, feature/tokenizer versions, language objective, verification digest, class order, and quantization scales. Generated corpora remain local and can be reconstructed from the pinned manifest with `pnpm --filter @gpu-lexer/training corpus:prepare`.
 
 New runs start from the deployed promoted weights by default. Promotion re-evaluates both candidate and fixed baseline on the pinned direct-label verification shard and requires a strict overall accuracy improvement; a run selected with the top-language guard must also not lower the Top-25 weighted agreement. Regular training uses advisory language guards, preserving per-language regressions in the diagnostics without vetoing an overall gain. `--language-guards strict` and targeted fine-tuning enforce the language limits. Corpus provenance, label coverage, and matching evaluation support remain required in both modes.
 
-This checkpoint was selected at epoch 29 of a 48-epoch run on MPS, starting from `20261116T131208.426Z` with its classifier widened from 72 to 176 units; the added units start with zero output weights, so epoch zero labels exactly as that checkpoint did. All epochs updated the full model using 65,536-part batches and int6 quantization-aware training, with no replay, distillation, or classifier-only calibration. Half of the loss was divided among the 25 most popular language families in proportion to their popularity, and the rest used unit supervised-part weights. The learning rate decayed from 0.0064 to 0.00001. Each epoch also evaluated a 0.99 exponential average of the weights; the selected weights are the averaged epoch-29 weights, chosen by Top-25 weighted agreement less any drop over five points among the 30 measurable languages. Seed: 1337. Train shard SHA-256: `881825626c89497de7b604e59ec6b2de46010a1b9fe4d4257a0488957663ea0c`; verification shard SHA-256: `6757c82f635faef58fa7b9526ed1a0d7531755079004c0d46d5fa193cc36e0d2`.
+This checkpoint was selected at epoch 9 of a 24-epoch continuation on MPS. The continuation started from the int5 weights at epoch 23 of a 48-epoch int5 run from `20261117T071411.182Z` with seed 7, after that run was stopped, and repeated the second half of its learning-rate schedule, decaying from 0.00331 to 0.00001 with a new optimizer. Both stages updated the full model using 65,536-part batches and int5 quantization-aware training, with no replay, distillation, or classifier-only calibration. Half of the loss was divided among the 25 most popular language families in proportion to their popularity, and the rest used unit supervised-part weights. Each epoch also evaluated a 0.99 exponential average of the weights; the selected weights are the averaged epoch-9 weights, chosen by Top-25 weighted agreement less any drop over five points among the 30 measurable languages. The selected weights score 94.13% Top-25 weighted agreement, against 93.88% for `20261117T071411.182Z`. Among the 52 other languages with at least 400 verification parts, agreement weighted by part count rose by 0.57 points, and eight fell by more than two points, most of all Razor (14.9 points) and ShaderLab (10.7 points), which have few verification files. An int4 run with per-group scales, a 512-bucket word hash, and a 200-unit classifier reached only 93.61% with 2.4 KB larger weights. Train shard SHA-256: `881825626c89497de7b604e59ec6b2de46010a1b9fe4d4257a0488957663ea0c`; verification shard SHA-256: `6757c82f635faef58fa7b9526ed1a0d7531755079004c0d46d5fa193cc36e0d2`.

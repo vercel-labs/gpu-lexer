@@ -1,13 +1,13 @@
 {
   "formatVersion": 9,
-  "precision": "int6",
+  "precision": "int5",
   "labelSource": "shiki-spans-v1",
   "model": "hierarchical-tree",
   "featureVersion": 3,
   "tokenizerVersion": 2,
-  "createdAt": "2026-11-17T07:14:11.182Z",
-  "runId": "20261117T071411.182Z",
-  "selectedEpoch": 29,
+  "createdAt": "2026-12-02T14:20:52.236Z",
+  "runId": "20261202T142052.236Z",
+  "selectedEpoch": 9,
   "selectedSource": "ema",
   "taxonomyVersion": 5,
   "inputSize": 755,
@@ -47,21 +47,21 @@
   "acceptance": {
     "accepted": true,
     "topAgreement": {
-      "candidate": 0.9387662724199477,
-      "baseline": 0.9346651828648639
+      "candidate": 0.9412639307345453,
+      "baseline": 0.9387662724199477
     },
     "criterion": "fixed-baseline-untouched-verification-accuracy",
     "languageGuards": "advisory",
-    "improvement": 0.0095179351708784,
-    "candidateAccuracy": 0.8989329445579757,
-    "baselineAccuracy": 0.8894150093870973,
+    "improvement": 0.0029677349681835885,
+    "candidateAccuracy": 0.9019006795261593,
+    "baselineAccuracy": 0.8989329445579757,
     "guards": [
       {
         "family": "astro",
         "metric": "error",
         "support": 6603,
         "minimum": 100,
-        "delta": 0.0016659094351052575,
+        "delta": 0.004543389368468875,
         "tolerance": 0.01,
         "passed": true
       },
@@ -70,8 +70,8 @@
         "metric": "falseColorRate",
         "support": 1675,
         "minimum": 100,
-        "delta": 0.015522388059701492,
-        "tolerance": 0.018293688871813672,
+        "delta": 0.005373134328358203,
+        "tolerance": 0.019356557150450683,
         "passed": true
       },
       {
@@ -79,8 +79,8 @@
         "metric": "error",
         "support": 4683,
         "minimum": 100,
-        "delta": -0.002562459961563096,
-        "tolerance": 0.015595195315110484,
+        "delta": -0.011317531496903704,
+        "tolerance": 0.015356437389062543,
         "passed": true
       },
       {
@@ -88,16 +88,16 @@
         "metric": "falseColorRate",
         "support": 1939,
         "minimum": 100,
-        "delta": 0.04280556988138218,
-        "tolerance": 0.02631063194464714,
-        "passed": false
+        "delta": 0.019597730789066542,
+        "tolerance": 0.027521037044871147,
+        "passed": true
       },
       {
         "family": "c",
         "metric": "error",
         "support": 13401,
         "minimum": 100,
-        "delta": -0.011715543616148051,
+        "delta": -0.0017909111260353688,
         "tolerance": 0.01,
         "passed": true
       },
@@ -106,8 +106,8 @@
         "metric": "falseColorRate",
         "support": 1645,
         "minimum": 100,
-        "delta": 0.0018237082066869387,
-        "tolerance": 0.021139636033898974,
+        "delta": -0.004863221884498489,
+        "tolerance": 0.02100665777564337,
         "passed": true
       },
       {
@@ -115,7 +115,7 @@
         "metric": "error",
         "support": 12094,
         "minimum": 100,
-        "delta": -0.0065321647097734414,
+        "delta": 0.0052091946419712196,
         "tolerance": 0.01,
         "passed": true
       },
@@ -124,16 +124,16 @@
         "metric": "falseColorRate",
         "support": 3594,
         "minimum": 100,
-        "delta": 0.0008347245409015061,
+        "delta": 0.010016694490818025,
         "tolerance": 0.01,
-        "passed": true
+        "passed": false
       },
       {
         "family": "cpp",
         "metric": "error",
         "support": 4909,
         "minimum": 100,
-        "delta": -0.0010185373803218573,
+        "delta": -0.001425952332450603,
         "tolerance": 0.01,
         "passed": true
       },
@@ -142,8 +142,8 @@
         "metric": "falseColorRate",
         "support": 639,
         "minimum": 100,
-        "delta": 0.025039123630672927,
-        "tolerance": 0.03697708045453741,
+        "delta": -0.061032863849765265,
+        "tolerance": 0.03456879237366341,
         "passed": true
       },
       {
@@ -151,25 +151,25 @@
         "metric": "error",
         "support": 11625,
         "minimum": 100,
-        "delta": 0.0035268817204301,
+        "delta": 0.010236559139784954,
         "tolerance": 0.01,
-        "passed": true
+        "passed": false
       },
       {
         "family": "csharp",
         "metric": "falseColorRate",
         "support": 1262,
         "minimum": 100,
-        "delta": 0.023771790808240892,
-        "tolerance": 0.02160743070107916,
-        "passed": false
+        "delta": -0.015847860538827266,
+        "tolerance": 0.02207500068328906,
+        "passed": true
       },
       {
         "family": "css",
         "metric": "error",
         "support": 32404,
         "minimum": 100,
-        "delta": -0.0026848537217627477,
+        "delta": -0.014936427601530675,
         "tolerance": 0.01,
         "passed": true
       },
@@ -178,17 +178,17 @@
         "metric": "falseColorRate",
         "support": 9281,
         "minimum": 100,
-        "delta": 0.029953668785691195,
-        "tolerance": 0.010217507886554766,
-        "passed": false
+        "delta": -0.013468376252559006,
+        "tolerance": 0.010454067887229444,
+        "passed": true
       },
       {
         "family": "diff",
         "metric": "error",
         "support": 2403,
         "minimum": 100,
-        "delta": -0.010819808572617558,
-        "tolerance": 0.013670660095443373,
+        "delta": 0.012068248023304202,
+        "tolerance": 0.013733474712881735,
         "passed": true
       },
       {
@@ -196,8 +196,8 @@
         "metric": "falseColorRate",
         "support": 2217,
         "minimum": 100,
-        "delta": -0.019846639603067207,
-        "tolerance": 0.013143542646335231,
+        "delta": 0.010374379792512406,
+        "tolerance": 0.012579877167986192,
         "passed": true
       },
       {
@@ -205,8 +205,8 @@
         "metric": "error",
         "support": 4313,
         "minimum": 100,
-        "delta": -0.0020867145838163598,
-        "tolerance": 0.010825492572195191,
+        "delta": 0.000463714351959188,
+        "tolerance": 0.010768083441716739,
         "passed": true
       },
       {
@@ -214,8 +214,8 @@
         "metric": "falseColorRate",
         "support": 2851,
         "minimum": 100,
-        "delta": -0.001052262364082776,
-        "tolerance": 0.01108002018614387,
+        "delta": -0.00035075412136093,
+        "tolerance": 0.011002626013206318,
         "passed": true
       },
       {
@@ -223,7 +223,7 @@
         "metric": "error",
         "support": 13990,
         "minimum": 100,
-        "delta": 0.00007147962830593435,
+        "delta": 0.007648320228734809,
         "tolerance": 0.01,
         "passed": true
       },
@@ -232,8 +232,8 @@
         "metric": "falseColorRate",
         "support": 1468,
         "minimum": 100,
-        "delta": -0.0006811989100817262,
-        "tolerance": 0.024133471830835876,
+        "delta": 0.005449591280653948,
+        "tolerance": 0.02432363286919107,
         "passed": true
       },
       {
@@ -241,17 +241,17 @@
         "metric": "error",
         "support": 19138,
         "minimum": 100,
-        "delta": -0.006217995610826629,
+        "delta": 0.013637788692653363,
         "tolerance": 0.01,
-        "passed": true
+        "passed": false
       },
       {
         "family": "html",
         "metric": "falseColorRate",
         "support": 3325,
         "minimum": 100,
-        "delta": 0.01924812030075186,
-        "tolerance": 0.015559164920751049,
+        "delta": 0.07097744360902256,
+        "tolerance": 0.017722248756852195,
         "passed": false
       },
       {
@@ -259,7 +259,7 @@
         "metric": "error",
         "support": 13406,
         "minimum": 100,
-        "delta": -0.007310159630016411,
+        "delta": -0.01700731015963001,
         "tolerance": 0.01,
         "passed": true
       },
@@ -268,16 +268,16 @@
         "metric": "falseColorRate",
         "support": 923,
         "minimum": 100,
-        "delta": -0.05308775731310941,
-        "tolerance": 0.0292580343051595,
-        "passed": true
+        "delta": 0.043336944745395456,
+        "tolerance": 0.02875392066696681,
+        "passed": false
       },
       {
         "family": "javascript",
         "metric": "error",
         "support": 50654,
         "minimum": 100,
-        "delta": -0.0011845066529790338,
+        "delta": 0.0008094128795356759,
         "tolerance": 0.01,
         "passed": true
       },
@@ -286,7 +286,7 @@
         "metric": "falseColorRate",
         "support": 10870,
         "minimum": 100,
-        "delta": -0.009659613615455382,
+        "delta": 0.0031278748850046,
         "tolerance": 0.01,
         "passed": true
       },
@@ -295,25 +295,25 @@
         "metric": "error",
         "support": 8096,
         "minimum": 100,
-        "delta": 0.003458498023715423,
+        "delta": 0.017292490118577072,
         "tolerance": 0.01,
-        "passed": true
+        "passed": false
       },
       {
         "family": "kotlin",
         "metric": "falseColorRate",
         "support": 2703,
         "minimum": 100,
-        "delta": 0.008139104698483168,
-        "tolerance": 0.01923192442477552,
-        "passed": true
+        "delta": 0.046614872364039966,
+        "tolerance": 0.020496048696724473,
+        "passed": false
       },
       {
         "family": "makefile",
         "metric": "error",
         "support": 10693,
         "minimum": 100,
-        "delta": -0.01954549705414757,
+        "delta": -0.0068268961002525,
         "tolerance": 0.01,
         "passed": true
       },
@@ -322,8 +322,8 @@
         "metric": "falseColorRate",
         "support": 4708,
         "minimum": 100,
-        "delta": -0.03483432455395072,
-        "tolerance": 0.012587069779620362,
+        "delta": -0.011257434154630416,
+        "tolerance": 0.01134190294867439,
         "passed": true
       },
       {
@@ -331,25 +331,25 @@
         "metric": "error",
         "support": 6121,
         "minimum": 100,
-        "delta": 0.025649403692207168,
-        "tolerance": 0.014615968721235568,
-        "passed": false
+        "delta": -0.01437673582747917,
+        "tolerance": 0.014755342384431559,
+        "passed": true
       },
       {
         "family": "markdown",
         "metric": "falseColorRate",
         "support": 2486,
         "minimum": 100,
-        "delta": 0.041029766693483516,
-        "tolerance": 0.024715109202442423,
-        "passed": false
+        "delta": -0.011665325824617878,
+        "tolerance": 0.025140219142960264,
+        "passed": true
       },
       {
         "family": "php",
         "metric": "error",
         "support": 11483,
         "minimum": 100,
-        "delta": 0.008273099364277628,
+        "delta": -0.0004354262823303978,
         "tolerance": 0.01,
         "passed": true
       },
@@ -358,17 +358,17 @@
         "metric": "falseColorRate",
         "support": 925,
         "minimum": 100,
-        "delta": 0.07567567567567567,
-        "tolerance": 0.026763581145537542,
-        "passed": false
+        "delta": -0.04324324324324323,
+        "tolerance": 0.028816572797603586,
+        "passed": true
       },
       {
         "family": "plpgsql",
         "metric": "error",
         "support": 3727,
         "minimum": 100,
-        "delta": -0.0024148108398175383,
-        "tolerance": 0.021055867731454566,
+        "delta": -0.02119667292728733,
+        "tolerance": 0.020826452276528802,
         "passed": true
       },
       {
@@ -376,17 +376,17 @@
         "metric": "falseColorRate",
         "support": 1228,
         "minimum": 100,
-        "delta": 0.07899022801302932,
-        "tolerance": 0.03384365503643316,
-        "passed": false
+        "delta": 0.027687296416938123,
+        "tolerance": 0.03614644947740667,
+        "passed": true
       },
       {
         "family": "powershell",
         "metric": "error",
         "support": 6071,
         "minimum": 100,
-        "delta": 0.002800197661011361,
-        "tolerance": 0.01018011413838674,
+        "delta": 0.0023060451325975923,
+        "tolerance": 0.010309025157462282,
         "passed": true
       },
       {
@@ -394,8 +394,8 @@
         "metric": "falseColorRate",
         "support": 827,
         "minimum": 100,
-        "delta": -0.013301088270858519,
-        "tolerance": 0.03920505851300065,
+        "delta": 0.01813784764207982,
+        "tolerance": 0.03936575751522482,
         "passed": true
       },
       {
@@ -403,7 +403,7 @@
         "metric": "error",
         "support": 27039,
         "minimum": 100,
-        "delta": -0.008506231739339471,
+        "delta": 0.0038093124745737644,
         "tolerance": 0.01,
         "passed": true
       },
@@ -412,26 +412,26 @@
         "metric": "falseColorRate",
         "support": 4444,
         "minimum": 100,
-        "delta": -0.0022502250225022516,
+        "delta": 0.011701170117011703,
         "tolerance": 0.01,
-        "passed": true
+        "passed": false
       },
       {
         "family": "ruby",
         "metric": "error",
         "support": 10017,
         "minimum": 100,
-        "delta": 0.011680143755615463,
-        "tolerance": 0.01,
-        "passed": false
+        "delta": -0.004891684136967167,
+        "tolerance": 0.010068778950615205,
+        "passed": true
       },
       {
         "family": "ruby",
         "metric": "falseColorRate",
         "support": 603,
         "minimum": 100,
-        "delta": -0.038142620232172464,
-        "tolerance": 0.050082162424685696,
+        "delta": 0.011608623548922004,
+        "tolerance": 0.04932294766204868,
         "passed": true
       },
       {
@@ -439,17 +439,17 @@
         "metric": "error",
         "support": 15496,
         "minimum": 100,
-        "delta": -0.009938048528652557,
+        "delta": 0.010389778007227672,
         "tolerance": 0.01,
-        "passed": true
+        "passed": false
       },
       {
         "family": "rust",
         "metric": "falseColorRate",
         "support": 1394,
         "minimum": 100,
-        "delta": -0.005021520803443327,
-        "tolerance": 0.02226421759735958,
+        "delta": -0.027977044476327123,
+        "tolerance": 0.020506083948554736,
         "passed": true
       },
       {
@@ -457,7 +457,7 @@
         "metric": "error",
         "support": 14210,
         "minimum": 100,
-        "delta": -0.005066854327938075,
+        "delta": -0.0018296973961998558,
         "tolerance": 0.01,
         "passed": true
       },
@@ -466,8 +466,8 @@
         "metric": "falseColorRate",
         "support": 459,
         "minimum": 100,
-        "delta": 0.008714596949891074,
-        "tolerance": 0.06158699354558993,
+        "delta": 0.05664488017429192,
+        "tolerance": 0.06268034479385268,
         "passed": true
       },
       {
@@ -475,7 +475,7 @@
         "metric": "error",
         "support": 6180,
         "minimum": 100,
-        "delta": 0.006148867313915854,
+        "delta": 0.0033980582524271857,
         "tolerance": 0.01,
         "passed": true
       },
@@ -484,16 +484,16 @@
         "metric": "falseColorRate",
         "support": 818,
         "minimum": 100,
-        "delta": 0.007334963325183373,
-        "tolerance": 0.02274872640968018,
-        "passed": true
+        "delta": 0.026894865525672378,
+        "tolerance": 0.025588875738526827,
+        "passed": false
       },
       {
         "family": "swift",
         "metric": "error",
         "support": 10514,
         "minimum": 100,
-        "delta": -0.0008560015217804751,
+        "delta": -0.0002853338405934963,
         "tolerance": 0.01,
         "passed": true
       },
@@ -502,8 +502,8 @@
         "metric": "falseColorRate",
         "support": 1012,
         "minimum": 100,
-        "delta": -0.002964426877470394,
-        "tolerance": 0.04356508520463767,
+        "delta": -0.014822134387351749,
+        "tolerance": 0.04354830234339944,
         "passed": true
       },
       {
@@ -511,7 +511,7 @@
         "metric": "error",
         "support": 27188,
         "minimum": 100,
-        "delta": 0.0022804178313962017,
+        "delta": -0.004303369133441225,
         "tolerance": 0.01,
         "passed": true
       },
@@ -520,7 +520,7 @@
         "metric": "falseColorRate",
         "support": 4457,
         "minimum": 100,
-        "delta": -0.008750280457706976,
+        "delta": 0.004262957146062375,
         "tolerance": 0.01,
         "passed": true
       },
@@ -529,17 +529,17 @@
         "metric": "error",
         "support": 8933,
         "minimum": 100,
-        "delta": -0.023396395387887625,
-        "tolerance": 0.010072753805015744,
-        "passed": true
+        "delta": 0.037837232732564646,
+        "tolerance": 0.010282768403192767,
+        "passed": false
       },
       {
         "family": "vue",
         "metric": "falseColorRate",
         "support": 1682,
         "minimum": 100,
-        "delta": 0.0089179548156956,
-        "tolerance": 0.02335512674351592,
+        "delta": 0.0017835909631391256,
+        "tolerance": 0.023728909688707063,
         "passed": true
       }
     ],
@@ -549,27 +549,27 @@
         "tier": "strict",
         "metric": "error",
         "support": 23638,
-        "delta": 0.008799390811405364,
+        "delta": -0.0056688383111938405,
         "tolerance": 0.002,
-        "passed": false,
-        "reason": "regression"
+        "passed": true,
+        "reason": null
       },
       {
         "language": "css",
         "tier": "strict",
         "metric": "falseColorRate",
         "support": 6391,
-        "delta": -0.0009388202159286497,
+        "delta": 0.00453763104365514,
         "tolerance": 0.002,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "html",
         "tier": "strict",
         "metric": "error",
         "support": 11017,
-        "delta": 0.00771534900608151,
+        "delta": 0.019696832168466915,
         "tolerance": 0.002,
         "passed": false,
         "reason": "regression"
@@ -579,7 +579,7 @@
         "tier": "strict",
         "metric": "falseColorRate",
         "support": 2712,
-        "delta": 0.025811209439528023,
+        "delta": 0.07558997050147492,
         "tolerance": 0.002,
         "passed": false,
         "reason": "regression"
@@ -589,7 +589,7 @@
         "tier": "strict",
         "metric": "error",
         "support": 49328,
-        "delta": -0.0012974375608173856,
+        "delta": 0.0007906260136230944,
         "tolerance": 0.002,
         "passed": true,
         "reason": null
@@ -599,57 +599,47 @@
         "tier": "strict",
         "metric": "falseColorRate",
         "support": 10658,
-        "delta": -0.009757928316757366,
+        "delta": 0.0027209607806342653,
         "tolerance": 0.002,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "python",
         "tier": "strict",
         "metric": "error",
         "support": 35783,
-        "delta": -0.004303719643406086,
+        "delta": 0.006148170919151552,
         "tolerance": 0.002,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "python",
         "tier": "strict",
         "metric": "falseColorRate",
         "support": 5103,
-        "delta": -0.009602194787379973,
+        "delta": 0.012933568489124045,
         "tolerance": 0.002,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "tsx",
         "tier": "strict",
         "metric": "error",
         "support": 3334,
-        "delta": 0.002999400119976005,
+        "delta": -0.0008998200359928015,
         "tolerance": 0.002,
-        "passed": false,
-        "reason": "regression"
+        "passed": true,
+        "reason": null
       },
       {
         "language": "tsx",
         "tier": "strict",
         "metric": "falseColorRate",
         "support": 586,
-        "delta": -0.008532423208191127,
-        "tolerance": 0.002,
-        "passed": true,
-        "reason": null
-      },
-      {
-        "language": "typescript",
-        "tier": "strict",
-        "metric": "error",
-        "support": 23792,
-        "delta": 0.0021435776731674513,
+        "delta": 0.006825938566552901,
         "tolerance": 0.002,
         "passed": false,
         "reason": "regression"
@@ -657,19 +647,29 @@
       {
         "language": "typescript",
         "tier": "strict",
-        "metric": "falseColorRate",
-        "support": 3862,
-        "delta": -0.008803728638011392,
+        "metric": "error",
+        "support": 23792,
+        "delta": -0.004791526563550774,
         "tolerance": 0.002,
         "passed": true,
         "reason": null
+      },
+      {
+        "language": "typescript",
+        "tier": "strict",
+        "metric": "falseColorRate",
+        "support": 3862,
+        "delta": 0.0038839979285344383,
+        "tolerance": 0.002,
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "astro",
         "tier": "mature",
         "metric": "error",
         "support": 6603,
-        "delta": 0.0016659094351052551,
+        "delta": 0.004543389368468878,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -679,17 +679,17 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 1675,
-        "delta": 0.015522388059701492,
+        "delta": 0.005373134328358209,
         "tolerance": 0.01,
-        "passed": false,
-        "reason": "regression"
+        "passed": true,
+        "reason": null
       },
       {
         "language": "c",
         "tier": "mature",
         "metric": "error",
         "support": 13401,
-        "delta": -0.01171554361614805,
+        "delta": -0.0017909111260353706,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -699,7 +699,7 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 1645,
-        "delta": 0.00182370820668693,
+        "delta": -0.004863221884498481,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -709,7 +709,7 @@
         "tier": "mature",
         "metric": "error",
         "support": 12094,
-        "delta": -0.0065321647097734414,
+        "delta": 0.005209194641971226,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -719,17 +719,17 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 3594,
-        "delta": 0.0008347245409015025,
+        "delta": 0.01001669449081803,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "cpp",
         "tier": "mature",
         "metric": "error",
         "support": 7784,
-        "delta": -0.025179856115107913,
+        "delta": 0.00025693730729701953,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -739,7 +739,7 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 1178,
-        "delta": 0.00933786078098472,
+        "delta": -0.039898132427843805,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -749,17 +749,27 @@
         "tier": "mature",
         "metric": "error",
         "support": 11625,
-        "delta": 0.0035268817204301074,
+        "delta": 0.010236559139784947,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "csharp",
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 1262,
-        "delta": 0.02377179080824089,
+        "delta": -0.01584786053882726,
+        "tolerance": 0.01,
+        "passed": true,
+        "reason": null
+      },
+      {
+        "language": "diff",
+        "tier": "mature",
+        "metric": "error",
+        "support": 2403,
+        "delta": 0.012068248023304202,
         "tolerance": 0.01,
         "passed": false,
         "reason": "regression"
@@ -767,29 +777,19 @@
       {
         "language": "diff",
         "tier": "mature",
-        "metric": "error",
-        "support": 2403,
-        "delta": -0.010819808572617561,
-        "tolerance": 0.01,
-        "passed": true,
-        "reason": null
-      },
-      {
-        "language": "diff",
-        "tier": "mature",
         "metric": "falseColorRate",
         "support": 2217,
-        "delta": -0.019846639603067207,
+        "delta": 0.010374379792512404,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "docker",
         "tier": "mature",
         "metric": "error",
         "support": 4313,
-        "delta": -0.0020867145838163693,
+        "delta": 0.0004637143519591931,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -799,7 +799,7 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 2851,
-        "delta": -0.001052262364082778,
+        "delta": -0.00035075412136092597,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -809,7 +809,7 @@
         "tier": "mature",
         "metric": "error",
         "support": 13990,
-        "delta": 0.0000714796283059328,
+        "delta": 0.007648320228734811,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -819,7 +819,7 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 1468,
-        "delta": -0.0006811989100817438,
+        "delta": 0.005449591280653951,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -829,7 +829,7 @@
         "tier": "mature",
         "metric": "error",
         "support": 13406,
-        "delta": -0.007310159630016411,
+        "delta": -0.017007310159630015,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -839,17 +839,17 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 923,
-        "delta": -0.05308775731310943,
+        "delta": 0.04333694474539545,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "jsx",
         "tier": "mature",
         "metric": "error",
         "support": 1326,
-        "delta": 0.0030165912518853697,
+        "delta": 0.0015082956259426848,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -859,37 +859,37 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 212,
-        "delta": -0.0047169811320754715,
+        "delta": 0.02358490566037736,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "kotlin",
         "tier": "mature",
         "metric": "error",
         "support": 8096,
-        "delta": 0.003458498023715415,
+        "delta": 0.017292490118577076,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "kotlin",
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 2703,
-        "delta": 0.008139104698483167,
+        "delta": 0.04661487236403995,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "make",
         "tier": "mature",
         "metric": "error",
         "support": 10693,
-        "delta": -0.019545497054147574,
+        "delta": -0.0068268961002525014,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -899,7 +899,7 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 4708,
-        "delta": -0.034834324553950725,
+        "delta": -0.011257434154630416,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -909,7 +909,7 @@
         "tier": "mature",
         "metric": "error",
         "support": 11483,
-        "delta": 0.008273099364277628,
+        "delta": -0.00043542628233040145,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -919,17 +919,17 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 925,
-        "delta": 0.07567567567567568,
+        "delta": -0.043243243243243246,
         "tolerance": 0.01,
-        "passed": false,
-        "reason": "regression"
+        "passed": true,
+        "reason": null
       },
       {
         "language": "powershell",
         "tier": "mature",
         "metric": "error",
         "support": 6071,
-        "delta": 0.0028001976610113654,
+        "delta": 0.0023060451325975953,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -939,27 +939,27 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 827,
-        "delta": -0.013301088270858524,
+        "delta": 0.018137847642079808,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "rust",
         "tier": "mature",
         "metric": "error",
         "support": 15496,
-        "delta": -0.009938048528652555,
+        "delta": 0.010389778007227672,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "rust",
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 1394,
-        "delta": -0.005021520803443328,
+        "delta": -0.027977044476327116,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -969,7 +969,7 @@
         "tier": "mature",
         "metric": "error",
         "support": 9788,
-        "delta": -0.0026563138536984062,
+        "delta": -0.007458111973845525,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -979,17 +979,17 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 375,
-        "delta": 0.005333333333333333,
+        "delta": 0.048,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "shellscript",
         "tier": "mature",
         "metric": "error",
         "support": 5324,
-        "delta": -0.0033809166040570998,
+        "delta": 0.007700976709241172,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -999,17 +999,17 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 143,
-        "delta": 0.055944055944055944,
+        "delta": 0,
         "tolerance": 0.01,
-        "passed": false,
-        "reason": "regression"
+        "passed": true,
+        "reason": null
       },
       {
         "language": "svelte",
         "tier": "mature",
         "metric": "error",
         "support": 6180,
-        "delta": 0.006148867313915857,
+        "delta": 0.0033980582524271844,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -1019,17 +1019,17 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 818,
-        "delta": 0.007334963325183374,
+        "delta": 0.02689486552567237,
         "tolerance": 0.01,
-        "passed": true,
-        "reason": null
+        "passed": false,
+        "reason": "regression"
       },
       {
         "language": "swift",
         "tier": "mature",
         "metric": "error",
         "support": 10514,
-        "delta": -0.0008560015217804832,
+        "delta": -0.00028533384059349436,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -1039,7 +1039,7 @@
         "tier": "mature",
         "metric": "falseColorRate",
         "support": 1012,
-        "delta": -0.0029644268774703555,
+        "delta": -0.014822134387351778,
         "tolerance": 0.01,
         "passed": true,
         "reason": null
@@ -1047,21 +1047,27 @@
     ],
     "failures": [],
     "warnings": [
-      "batchfile falseColorRate: regression",
-      "csharp falseColorRate: regression",
-      "css falseColorRate: regression",
-      "html falseColorRate: regression",
-      "markdown error: regression",
-      "markdown falseColorRate: regression",
-      "php falseColorRate: regression",
-      "plpgsql falseColorRate: regression",
-      "ruby error: regression",
-      "css error: regression",
+      "cmake falseColorRate: regression",
+      "csharp error: regression",
       "html error: regression",
-      "tsx error: regression",
-      "typescript error: regression",
-      "astro falseColorRate: regression",
-      "shellscript falseColorRate: regression"
+      "html falseColorRate: regression",
+      "java falseColorRate: regression",
+      "kotlin error: regression",
+      "kotlin falseColorRate: regression",
+      "python falseColorRate: regression",
+      "rust error: regression",
+      "svelte falseColorRate: regression",
+      "vue error: regression",
+      "css falseColorRate: regression",
+      "javascript falseColorRate: regression",
+      "python error: regression",
+      "tsx falseColorRate: regression",
+      "typescript falseColorRate: regression",
+      "diff error: regression",
+      "diff falseColorRate: regression",
+      "jsx falseColorRate: regression",
+      "powershell falseColorRate: regression",
+      "shell falseColorRate: regression"
     ]
   },
   "classNames": [
@@ -1095,7 +1101,7 @@
   ],
   "parameterCount": 50969,
   "runtimeParameterCount": 50969,
-  "runtimeWeightBytes": 38227,
+  "runtimeWeightBytes": 31856,
   "tensorLayout": [
     {
       "name": "featureEmbedding",
@@ -1371,196 +1377,196 @@
     }
   ],
   "quantization": {
-    "type": "symmetric-int6-per-tensor",
-    "bits": 6,
+    "type": "symmetric-int5-per-tensor",
+    "bits": 5,
     "parameterCount": 50969,
-    "packedByteLength": 38227,
+    "packedByteLength": 31856,
     "tensors": [
       {
         "name": "featureEmbedding",
         "offset": 0,
         "length": 24160,
-        "scale": 0.2621793746948242
+        "scale": 0.7182124455769857
       },
       {
         "name": "neighborScale",
         "offset": 24160,
         "length": 96,
-        "scale": 0.03225806451612903
+        "scale": 0.06666666666666667
       },
       {
         "name": "leafBias",
         "offset": 24256,
         "length": 32,
-        "scale": 0.01188559974393537
+        "scale": 0.038730311393737796
       },
       {
         "name": "mergeOwnLeft",
         "offset": 24288,
         "length": 384,
-        "scale": 0.08325056106813493
+        "scale": 0.19400083223978679
       },
       {
         "name": "mergeOwnRight",
         "offset": 24672,
         "length": 384,
-        "scale": 0.10837609537186162
+        "scale": 0.2165303389231364
       },
       {
         "name": "mergeCrossLeft",
         "offset": 25056,
         "length": 384,
-        "scale": 0.05020363100113407
+        "scale": 0.10042727788289388
       },
       {
         "name": "mergeCrossRight",
         "offset": 25440,
         "length": 384,
-        "scale": 0.04204939257714056
+        "scale": 0.11714556217193603
       },
       {
         "name": "mergeBias",
         "offset": 25824,
         "length": 384,
-        "scale": 0.03353706867464127
+        "scale": 0.08255391915639242
       },
       {
         "name": "downOwnParent",
         "offset": 26208,
         "length": 384,
-        "scale": 0.0809451687720514
+        "scale": 0.18380711873372396
       },
       {
         "name": "downOwnSelf",
         "offset": 26592,
         "length": 384,
-        "scale": 0.04019846070197321
+        "scale": 0.0890175183614095
       },
       {
         "name": "downOwnSibling",
         "offset": 26976,
         "length": 384,
-        "scale": 0.07147823610613423
+        "scale": 0.14735747973124186
       },
       {
         "name": "downCrossParent",
         "offset": 27360,
         "length": 384,
-        "scale": 0.04994158975539669
+        "scale": 0.11144530773162842
       },
       {
         "name": "downCrossSelf",
         "offset": 27744,
         "length": 384,
-        "scale": 0.05150891888526178
+        "scale": 0.09641422430674235
       },
       {
         "name": "downCrossSibling",
         "offset": 28128,
         "length": 384,
-        "scale": 0.036710143089294434
+        "scale": 0.09199448426564534
       },
       {
         "name": "downSkip",
         "offset": 28512,
         "length": 384,
-        "scale": 0.0840231833919402
+        "scale": 0.1986121972401937
       },
       {
         "name": "downLeftBias",
         "offset": 28896,
         "length": 384,
-        "scale": 0.04425309165831535
+        "scale": 0.09493066469828287
       },
       {
         "name": "downRightBias",
         "offset": 29280,
         "length": 384,
-        "scale": 0.0886865661990258
+        "scale": 0.18354929288228353
       },
       {
         "name": "classifierInput",
         "offset": 29664,
         "length": 14080,
-        "scale": 0.11190279837577574
+        "scale": 0.32186183929443357
       },
       {
         "name": "classifierBias",
         "offset": 43744,
         "length": 176,
-        "scale": 0.016223780570491668
+        "scale": 0.048685173193613686
       },
       {
         "name": "output",
         "offset": 43920,
         "length": 1584,
-        "scale": 0.05351519200109666
+        "scale": 0.09551380475362142
       },
       {
         "name": "outputBias",
         "offset": 45504,
         "length": 9,
-        "scale": 0.018060778417894916
+        "scale": 0.04965912501017253
       },
       {
         "name": "auxiliaryOutput",
         "offset": 45513,
         "length": 1024,
-        "scale": 0.08612691202471333
+        "scale": 0.1931377410888672
       },
       {
         "name": "auxiliaryBias",
         "offset": 46537,
         "length": 16,
-        "scale": 0.05543075069304435
+        "scale": 0.1250307559967041
       },
       {
         "name": "localOffsetScale",
         "offset": 46553,
         "length": 160,
-        "scale": 0.059798959762819355
+        "scale": 0.07695825894673665
       },
       {
         "name": "localNonspaceScale",
         "offset": 46713,
         "length": 64,
-        "scale": 0.020740664774371732
+        "scale": 0.03229394753774007
       },
       {
         "name": "stateInput",
         "offset": 46777,
         "length": 1024,
-        "scale": 0.035369873046875
+        "scale": 0.08954391479492188
       },
       {
         "name": "stateInputBias",
         "offset": 47801,
         "length": 32,
-        "scale": 0.011065134117680212
+        "scale": 0.03106409708658854
       },
       {
         "name": "stateGate",
         "offset": 47833,
         "length": 1024,
-        "scale": 0.08038856906275596
+        "scale": 0.17189687093098957
       },
       {
         "name": "stateGateBias",
         "offset": 48857,
         "length": 32,
-        "scale": 0.16413517921201645
+        "scale": 0.36512616475423176
       },
       {
         "name": "stateMix",
         "offset": 48889,
         "length": 2048,
-        "scale": 0.06225539791968561
+        "scale": 0.1269731601079305
       },
       {
         "name": "stateMixBias",
         "offset": 50937,
         "length": 32,
-        "scale": 0.030857564941529306
+        "scale": 0.06782099405924479
       }
     ]
   },
@@ -1848,601 +1854,601 @@
     }
   },
   "verification": {
-    "accuracy": 0.8989329445579757,
-    "macroF1": 0.842823095958417,
-    "falseColorRate": 0.1906450334759065,
+    "accuracy": 0.9019006795261593,
+    "macroF1": 0.8401453741110141,
+    "falseColorRate": 0.1875768320312103,
     "confusion": [
       [
-        79664,
-        1020,
-        3781,
-        259,
-        1375,
-        1031,
-        1662,
-        377,
-        9260
+        79966,
+        833,
+        3994,
+        233,
+        1758,
+        767,
+        1210,
+        280,
+        9388
       ],
       [
-        892,
-        123915,
-        1904,
-        37,
-        243,
-        10,
-        22,
-        6,
-        484
-      ],
-      [
-        2942,
-        1578,
-        87134,
-        118,
-        226,
-        125,
-        191,
-        74,
-        1852
-      ],
-      [
-        212,
-        18,
-        167,
-        5963,
+        783,
+        123892,
+        1958,
+        48,
+        247,
         4,
-        4,
-        43,
-        40,
-        110
+        16,
+        7,
+        558
       ],
       [
-        2847,
-        437,
-        258,
-        67,
-        25246,
-        581,
-        478,
-        120,
-        1023
-      ],
-      [
-        1600,
-        13,
-        97,
-        6,
-        410,
-        5933,
-        240,
-        113,
-        38
-      ],
-      [
-        1239,
-        44,
-        439,
-        6,
-        243,
-        113,
-        9824,
-        10,
-        277
-      ],
-      [
-        885,
-        28,
-        507,
-        19,
-        58,
-        47,
-        88,
-        2455,
-        97
-      ],
-      [
-        3935,
-        418,
-        1250,
-        23,
-        418,
-        17,
+        2286,
+        1368,
+        87725,
+        127,
+        224,
+        131,
+        124,
         78,
-        31,
-        92713
+        2177
+      ],
+      [
+        239,
+        13,
+        191,
+        5855,
+        21,
+        3,
+        21,
+        131,
+        87
+      ],
+      [
+        2646,
+        384,
+        341,
+        66,
+        25730,
+        408,
+        367,
+        121,
+        994
+      ],
+      [
+        1909,
+        17,
+        99,
+        11,
+        511,
+        5529,
+        221,
+        124,
+        29
+      ],
+      [
+        1482,
+        34,
+        421,
+        2,
+        335,
+        100,
+        9549,
+        7,
+        265
+      ],
+      [
+        967,
+        9,
+        514,
+        13,
+        104,
+        66,
+        35,
+        2339,
+        137
+      ],
+      [
+        3351,
+        299,
+        1151,
+        17,
+        295,
+        11,
+        39,
+        29,
+        93691
       ]
     ],
     "perClass": [
       {
         "class": "plain",
         "support": 98429,
-        "precision": 0.8455464040078119,
-        "recall": 0.8093549665240936,
-        "f1": 0.8270549456253731
+        "precision": 0.8540729902060259,
+        "recall": 0.8124231679687897,
+        "f1": 0.8327276135334117
       },
       {
         "class": "comment",
         "support": 127513,
-        "precision": 0.9721034588259291,
-        "recall": 0.9717832691568703,
-        "f1": 0.9719433376211841
+        "precision": 0.9766888189895072,
+        "recall": 0.9716028953910582,
+        "f1": 0.9741392189084848
       },
       {
         "class": "string",
         "support": 94240,
-        "precision": 0.9120445481855197,
-        "recall": 0.9245967741935484,
-        "f1": 0.9182777681173167
+        "precision": 0.9100670166192917,
+        "recall": 0.9308679966044142,
+        "f1": 0.9203499900332575
       },
       {
         "class": "number",
         "support": 6561,
-        "precision": 0.9176669744536781,
-        "recall": 0.9088553574150282,
-        "f1": 0.9132399111723716
+        "precision": 0.9188637790332705,
+        "recall": 0.8923944520652339,
+        "f1": 0.9054357071058532
       },
       {
         "class": "keyword",
         "support": 31057,
-        "precision": 0.8945186549976969,
-        "recall": 0.8128924236082042,
-        "f1": 0.8517543859649123
+        "precision": 0.8804106073567152,
+        "recall": 0.8284766719258139,
+        "f1": 0.8536544905610298
       },
       {
         "class": "type",
         "support": 8450,
-        "precision": 0.7547385828774965,
-        "recall": 0.7021301775147929,
-        "f1": 0.7274845196493164
+        "precision": 0.7877190482974783,
+        "recall": 0.6543195266272189,
+        "f1": 0.7148490529445989
       },
       {
         "class": "function",
         "support": 12195,
-        "precision": 0.7780769840012672,
-        "recall": 0.8055760557605576,
-        "f1": 0.7915877684219008
+        "precision": 0.8244690036263167,
+        "recall": 0.7830258302583026,
+        "f1": 0.8032131892164697
       },
       {
         "class": "constant",
         "support": 4184,
-        "precision": 0.7610043397396157,
-        "recall": 0.5867590822179732,
-        "f1": 0.6626180836707153
+        "precision": 0.7506418485237484,
+        "recall": 0.5590344168260039,
+        "f1": 0.6408219178082192
       },
       {
         "class": "operator",
         "support": 98883,
-        "precision": 0.8758573129026773,
-        "recall": 0.9376030257981655,
-        "f1": 0.9056789930496197
+        "precision": 0.8729571585636285,
+        "recall": 0.9474935024220543,
+        "f1": 0.9086994263101998
       }
     ],
     "mixedLanguage": {
-      "accuracy": 0.9104754919936439,
+      "accuracy": 0.8974453000855641,
       "macroF1": 0
     },
     "perLanguage": {
       "tsx": {
         "support": 3334,
-        "errors": 68,
+        "errors": 65,
         "plainSupport": 586,
-        "falseColors": 24,
-        "accuracy": 0.9796040791841631,
-        "error": 0.020395920815836834,
-        "falseColorRate": 0.040955631399317405
+        "falseColors": 28,
+        "accuracy": 0.980503899220156,
+        "error": 0.019496100779844032,
+        "falseColorRate": 0.04778156996587031
       },
       "javascript": {
         "support": 49328,
-        "errors": 964,
+        "errors": 1003,
         "plainSupport": 10658,
-        "falseColors": 241,
-        "accuracy": 0.9804573467401881,
-        "error": 0.01954265325981187,
-        "falseColorRate": 0.022612122349408896
+        "falseColors": 270,
+        "accuracy": 0.979666720726565,
+        "error": 0.020333279273434965,
+        "falseColorRate": 0.02533308313004316
       },
       "python": {
         "support": 35783,
-        "errors": 875,
+        "errors": 1095,
         "plainSupport": 5103,
-        "falseColors": 212,
-        "accuracy": 0.9755470474806472,
-        "error": 0.024452952519352766,
-        "falseColorRate": 0.04154418969233784
+        "falseColors": 278,
+        "accuracy": 0.9693988765614957,
+        "error": 0.030601123438504317,
+        "falseColorRate": 0.05447775818146189
       },
       "typescript": {
         "support": 23792,
-        "errors": 959,
+        "errors": 845,
         "plainSupport": 3862,
-        "falseColors": 118,
-        "accuracy": 0.9596923335574983,
-        "error": 0.04030766644250168,
-        "falseColorRate": 0.030554117037804248
+        "falseColors": 133,
+        "accuracy": 0.9644838601210491,
+        "error": 0.03551613987895091,
+        "falseColorRate": 0.03443811496633868
       },
       "shell": {
         "support": 9788,
-        "errors": 820,
+        "errors": 747,
         "plainSupport": 375,
-        "falseColors": 138,
-        "accuracy": 0.9162239476910503,
-        "error": 0.08377605230894973,
-        "falseColorRate": 0.368
+        "falseColors": 156,
+        "accuracy": 0.9236820596648958,
+        "error": 0.07631794033510421,
+        "falseColorRate": 0.416
       },
       "docker": {
         "support": 4313,
-        "errors": 300,
+        "errors": 302,
         "plainSupport": 2851,
-        "falseColors": 134,
-        "accuracy": 0.930442847206121,
-        "error": 0.06955715279387897,
-        "falseColorRate": 0.04700105226236408
+        "falseColors": 133,
+        "accuracy": 0.9299791328541618,
+        "error": 0.07002086714583816,
+        "falseColorRate": 0.04665029814100315
       },
       "java": {
         "support": 13406,
-        "errors": 843,
+        "errors": 615,
         "plainSupport": 923,
-        "falseColors": 83,
-        "accuracy": 0.9371177084887364,
-        "error": 0.06288229151126361,
-        "falseColorRate": 0.08992416034669556
+        "falseColors": 123,
+        "accuracy": 0.9541250186483664,
+        "error": 0.0458749813516336,
+        "falseColorRate": 0.13326110509209102
       },
       "cpp": {
         "support": 7784,
-        "errors": 495,
+        "errors": 497,
         "plainSupport": 1178,
-        "falseColors": 149,
-        "accuracy": 0.9364080164439876,
-        "error": 0.06359198355601234,
-        "falseColorRate": 0.1264855687606112
+        "falseColors": 102,
+        "accuracy": 0.9361510791366906,
+        "error": 0.06384892086330936,
+        "falseColorRate": 0.0865874363327674
       },
       "c": {
         "support": 13401,
-        "errors": 486,
+        "errors": 462,
         "plainSupport": 1645,
-        "falseColors": 177,
-        "accuracy": 0.9637340496977838,
-        "error": 0.03626595030221625,
-        "falseColorRate": 0.10759878419452888
+        "falseColors": 169,
+        "accuracy": 0.9655249608238191,
+        "error": 0.03447503917618088,
+        "falseColorRate": 0.10273556231003039
       },
       "make": {
         "support": 10693,
-        "errors": 778,
+        "errors": 705,
         "plainSupport": 4708,
-        "falseColors": 432,
-        "accuracy": 0.9272421210137474,
-        "error": 0.07275787898625269,
-        "falseColorRate": 0.09175870858113849
+        "falseColors": 379,
+        "accuracy": 0.9340690171139998,
+        "error": 0.06593098288600019,
+        "falseColorRate": 0.08050127442650808
       },
       "bat": {
         "support": 4683,
-        "errors": 841,
+        "errors": 788,
         "plainSupport": 1939,
-        "falseColors": 480,
-        "accuracy": 0.8204142643604527,
-        "error": 0.1795857356395473,
-        "falseColorRate": 0.2475502836513667
+        "falseColors": 518,
+        "accuracy": 0.8317317958573565,
+        "error": 0.1682682041426436,
+        "falseColorRate": 0.26714801444043323
       },
       "php": {
         "support": 11483,
-        "errors": 1025,
+        "errors": 1020,
         "plainSupport": 925,
-        "falseColors": 124,
-        "accuracy": 0.9107376121222677,
-        "error": 0.0892623878777323,
-        "falseColorRate": 0.13405405405405404
+        "falseColors": 84,
+        "accuracy": 0.9111730384045981,
+        "error": 0.0888269615954019,
+        "falseColorRate": 0.09081081081081081
       },
       "csharp": {
         "support": 11625,
-        "errors": 1072,
+        "errors": 1191,
         "plainSupport": 1262,
-        "falseColors": 120,
-        "accuracy": 0.9077849462365591,
-        "error": 0.09221505376344086,
-        "falseColorRate": 0.09508716323296355
+        "falseColors": 100,
+        "accuracy": 0.8975483870967742,
+        "error": 0.10245161290322581,
+        "falseColorRate": 0.07923930269413629
       },
       "powershell": {
         "support": 6071,
-        "errors": 554,
+        "errors": 568,
         "plainSupport": 827,
-        "falseColors": 167,
-        "accuracy": 0.9087464997529238,
-        "error": 0.09125350024707626,
-        "falseColorRate": 0.20193470374848851
+        "falseColors": 182,
+        "accuracy": 0.9064404546203262,
+        "error": 0.09355954537967386,
+        "falseColorRate": 0.22007255139056833
       },
       "cmake": {
         "support": 12094,
-        "errors": 438,
+        "errors": 501,
         "plainSupport": 3594,
-        "falseColors": 141,
-        "accuracy": 0.9637836943939143,
-        "error": 0.036216305606085665,
-        "falseColorRate": 0.03923205342237062
+        "falseColors": 177,
+        "accuracy": 0.9585744997519431,
+        "error": 0.041425500248056885,
+        "falseColorRate": 0.049248747913188645
       },
       "kotlin": {
         "support": 8096,
-        "errors": 814,
+        "errors": 954,
         "plainSupport": 2703,
-        "falseColors": 426,
-        "accuracy": 0.8994565217391304,
-        "error": 0.10054347826086957,
-        "falseColorRate": 0.15760266370699222
+        "falseColors": 552,
+        "accuracy": 0.8821640316205533,
+        "error": 0.11783596837944664,
+        "falseColorRate": 0.20421753607103219
       },
       "ruby": {
         "support": 10017,
-        "errors": 1594,
+        "errors": 1545,
         "plainSupport": 603,
-        "falseColors": 151,
-        "accuracy": 0.8408705201158031,
-        "error": 0.15912947988419687,
-        "falseColorRate": 0.2504145936981758
+        "falseColors": 158,
+        "accuracy": 0.8457622042527703,
+        "error": 0.1542377957472297,
+        "falseColorRate": 0.2620232172470978
       },
       "swift": {
         "support": 10514,
-        "errors": 876,
+        "errors": 873,
         "plainSupport": 1012,
-        "falseColors": 501,
-        "accuracy": 0.9166825185466996,
-        "error": 0.08331748145330037,
-        "falseColorRate": 0.4950592885375494
+        "falseColors": 486,
+        "accuracy": 0.9169678523872932,
+        "error": 0.08303214761270687,
+        "falseColorRate": 0.48023715415019763
       },
       "go": {
         "support": 13990,
-        "errors": 674,
+        "errors": 781,
         "plainSupport": 1468,
-        "falseColors": 186,
-        "accuracy": 0.9518227305218013,
-        "error": 0.04817726947819871,
-        "falseColorRate": 0.12670299727520437
+        "falseColors": 194,
+        "accuracy": 0.9441744102930665,
+        "error": 0.05582558970693352,
+        "falseColorRate": 0.13215258855585832
       },
       "rust": {
         "support": 15496,
-        "errors": 653,
+        "errors": 814,
         "plainSupport": 1394,
-        "falseColors": 135,
-        "accuracy": 0.957860092927207,
-        "error": 0.04213990707279298,
-        "falseColorRate": 0.09684361549497848
+        "falseColors": 96,
+        "accuracy": 0.9474703149199794,
+        "error": 0.05252968508002065,
+        "falseColorRate": 0.06886657101865136
       },
       "objective-c": {
         "support": 3262,
-        "errors": 501,
+        "errors": 484,
         "plainSupport": 587,
-        "falseColors": 205,
-        "accuracy": 0.8464132434089515,
-        "error": 0.15358675659104842,
-        "falseColorRate": 0.3492333901192504
+        "falseColors": 112,
+        "accuracy": 0.8516247700797057,
+        "error": 0.1483752299202943,
+        "falseColorRate": 0.19080068143100512
       },
       "lua": {
         "support": 6084,
-        "errors": 1696,
+        "errors": 1389,
         "plainSupport": 1553,
-        "falseColors": 440,
-        "accuracy": 0.7212360289283366,
-        "error": 0.2787639710716634,
-        "falseColorRate": 0.28332260141661303
+        "falseColors": 400,
+        "accuracy": 0.7716962524654832,
+        "error": 0.22830374753451677,
+        "falseColorRate": 0.25756600128783
       },
       "asm": {
         "support": 3074,
-        "errors": 1365,
+        "errors": 1407,
         "plainSupport": 967,
-        "falseColors": 836,
-        "accuracy": 0.5559531554977228,
-        "error": 0.44404684450227716,
-        "falseColorRate": 0.8645294725956567
+        "falseColors": 845,
+        "accuracy": 0.5422901756668835,
+        "error": 0.45770982433311647,
+        "falseColorRate": 0.8738366080661841
       },
       "nix": {
         "support": 1322,
-        "errors": 298,
+        "errors": 296,
         "plainSupport": 224,
-        "falseColors": 38,
-        "accuracy": 0.7745839636913767,
-        "error": 0.2254160363086233,
-        "falseColorRate": 0.16964285714285715
+        "falseColors": 29,
+        "accuracy": 0.7760968229954615,
+        "error": 0.22390317700453857,
+        "falseColorRate": 0.12946428571428573
       },
       "perl": {
         "support": 2226,
-        "errors": 812,
+        "errors": 870,
         "plainSupport": 853,
-        "falseColors": 585,
-        "accuracy": 0.6352201257861636,
-        "error": 0.36477987421383645,
-        "falseColorRate": 0.6858147713950762
+        "falseColors": 600,
+        "accuracy": 0.6091644204851752,
+        "error": 0.3908355795148248,
+        "falseColorRate": 0.7033997655334114
       },
       "hlsl": {
         "support": 4251,
-        "errors": 369,
+        "errors": 359,
         "plainSupport": 834,
-        "falseColors": 300,
-        "accuracy": 0.9131968948482709,
-        "error": 0.08680310515172901,
-        "falseColorRate": 0.3597122302158273
+        "falseColors": 287,
+        "accuracy": 0.9155492825217596,
+        "error": 0.08445071747824041,
+        "falseColorRate": 0.3441247002398082
       },
       "shaderlab": {
         "support": 2987,
-        "errors": 823,
+        "errors": 1144,
         "plainSupport": 1923,
-        "falseColors": 311,
-        "accuracy": 0.7244727150987613,
-        "error": 0.2755272849012387,
-        "falseColorRate": 0.16172646905876234
+        "falseColors": 632,
+        "accuracy": 0.6170070304653499,
+        "error": 0.3829929695346502,
+        "falseColorRate": 0.328653146125845
       },
       "xsl": {
         "support": 2170,
-        "errors": 140,
+        "errors": 180,
         "plainSupport": 343,
-        "falseColors": 94,
-        "accuracy": 0.935483870967742,
-        "error": 0.06451612903225806,
-        "falseColorRate": 0.27405247813411077
+        "falseColors": 115,
+        "accuracy": 0.9170506912442397,
+        "error": 0.08294930875576037,
+        "falseColorRate": 0.33527696793002915
       },
       "viml": {
         "support": 810,
-        "errors": 137,
+        "errors": 126,
         "plainSupport": 88,
-        "falseColors": 11,
-        "accuracy": 0.8308641975308642,
-        "error": 0.16913580246913582,
-        "falseColorRate": 0.125
+        "falseColors": 34,
+        "accuracy": 0.8444444444444444,
+        "error": 0.15555555555555556,
+        "falseColorRate": 0.38636363636363635
       },
       "objective-cpp": {
         "support": 384,
         "errors": 46,
         "plainSupport": 46,
-        "falseColors": 21,
+        "falseColors": 13,
         "accuracy": 0.8802083333333334,
         "error": 0.11979166666666667,
-        "falseColorRate": 0.45652173913043476
+        "falseColorRate": 0.2826086956521739
       },
       "fortran-fixed-form": {
         "support": 1485,
-        "errors": 250,
+        "errors": 341,
         "plainSupport": 396,
-        "falseColors": 28,
-        "accuracy": 0.8316498316498316,
-        "error": 0.16835016835016836,
-        "falseColorRate": 0.0707070707070707
+        "falseColors": 39,
+        "accuracy": 0.7703703703703704,
+        "error": 0.22962962962962963,
+        "falseColorRate": 0.09848484848484848
       },
       "fortran-free-form": {
         "support": 1422,
-        "errors": 291,
+        "errors": 257,
         "plainSupport": 361,
-        "falseColors": 89,
-        "accuracy": 0.7953586497890295,
-        "error": 0.20464135021097046,
-        "falseColorRate": 0.24653739612188366
+        "falseColors": 26,
+        "accuracy": 0.819268635724332,
+        "error": 0.18073136427566808,
+        "falseColorRate": 0.07202216066481995
       },
       "shellscript": {
         "support": 5324,
-        "errors": 422,
+        "errors": 463,
         "plainSupport": 143,
         "falseColors": 54,
-        "accuracy": 0.9207362885048835,
-        "error": 0.07926371149511645,
+        "accuracy": 0.9130353117956423,
+        "error": 0.08696468820435763,
         "falseColorRate": 0.3776223776223776
       },
       "emacs-lisp": {
         "support": 5887,
-        "errors": 2139,
+        "errors": 1953,
         "plainSupport": 1212,
-        "falseColors": 960,
-        "accuracy": 0.6366570409376593,
-        "error": 0.36334295906234076,
-        "falseColorRate": 0.7920792079207921
+        "falseColors": 774,
+        "accuracy": 0.6682520808561236,
+        "error": 0.33174791914387636,
+        "falseColorRate": 0.6386138613861386
       },
       "html": {
         "support": 11017,
-        "errors": 633,
+        "errors": 850,
         "plainSupport": 2712,
-        "falseColors": 403,
-        "accuracy": 0.9425433421076518,
-        "error": 0.05745665789234819,
-        "falseColorRate": 0.14859882005899705
+        "falseColors": 608,
+        "accuracy": 0.9228465099391849,
+        "error": 0.07715349006081511,
+        "falseColorRate": 0.22418879056047197
       },
       "css": {
         "support": 23638,
-        "errors": 1386,
+        "errors": 1252,
         "plainSupport": 6391,
-        "falseColors": 404,
-        "accuracy": 0.9413655977663085,
-        "error": 0.05863440223369151,
-        "falseColorRate": 0.06321389453919575
+        "falseColors": 433,
+        "accuracy": 0.9470344360775024,
+        "error": 0.052965563922497676,
+        "falseColorRate": 0.06775152558285089
       },
       "scss": {
         "support": 6858,
-        "errors": 1818,
+        "errors": 1559,
         "plainSupport": 2332,
-        "falseColors": 939,
-        "accuracy": 0.7349081364829396,
-        "error": 0.2650918635170604,
-        "falseColorRate": 0.40265866209262435
+        "falseColors": 876,
+        "accuracy": 0.7726742490522018,
+        "error": 0.2273257509477982,
+        "falseColorRate": 0.37564322469982847
       },
       "vue": {
         "support": 8933,
-        "errors": 1117,
+        "errors": 1455,
         "plainSupport": 1682,
-        "falseColors": 240,
-        "accuracy": 0.8749580208216725,
-        "error": 0.12504197917832754,
-        "falseColorRate": 0.1426872770511296
+        "falseColors": 243,
+        "accuracy": 0.8371207880891078,
+        "error": 0.1628792119108922,
+        "falseColorRate": 0.14447086801426873
       },
       "svelte": {
         "support": 6180,
-        "errors": 232,
+        "errors": 253,
         "plainSupport": 818,
-        "falseColors": 50,
-        "accuracy": 0.9624595469255663,
-        "error": 0.037540453074433655,
-        "falseColorRate": 0.061124694376528114
+        "falseColors": 72,
+        "accuracy": 0.9590614886731391,
+        "error": 0.04093851132686084,
+        "falseColorRate": 0.08801955990220049
       },
       "astro": {
         "support": 6603,
-        "errors": 271,
+        "errors": 301,
         "plainSupport": 1675,
-        "falseColors": 145,
-        "accuracy": 0.9589580493714978,
-        "error": 0.041041950628502195,
-        "falseColorRate": 0.08656716417910448
+        "falseColors": 154,
+        "accuracy": 0.9544146600030289,
+        "error": 0.04558533999697107,
+        "falseColorRate": 0.09194029850746269
       },
       "diff": {
         "support": 2403,
-        "errors": 136,
+        "errors": 165,
         "plainSupport": 2217,
-        "falseColors": 94,
-        "accuracy": 0.943404078235539,
-        "error": 0.05659592176446109,
-        "falseColorRate": 0.042399639152007215
+        "falseColors": 117,
+        "accuracy": 0.9313358302122348,
+        "error": 0.0686641697877653,
+        "falseColorRate": 0.05277401894451962
       },
       "jsx": {
         "support": 1326,
-        "errors": 7,
+        "errors": 9,
         "plainSupport": 212,
-        "falseColors": 0,
-        "accuracy": 0.9947209653092006,
-        "error": 0.005279034690799397,
-        "falseColorRate": 0
+        "falseColors": 5,
+        "accuracy": 0.9932126696832579,
+        "error": 0.006787330316742082,
+        "falseColorRate": 0.02358490566037736
       },
       "sql": {
         "support": 3836,
-        "errors": 1237,
+        "errors": 1126,
         "plainSupport": 1242,
-        "falseColors": 361,
-        "accuracy": 0.6775286757038581,
-        "error": 0.32247132429614184,
-        "falseColorRate": 0.29066022544283415
+        "falseColors": 391,
+        "accuracy": 0.7064650677789364,
+        "error": 0.2935349322210636,
+        "falseColorRate": 0.3148148148148148
       },
       "dart": {
         "support": 4975,
-        "errors": 343,
+        "errors": 314,
         "plainSupport": 307,
-        "falseColors": 168,
-        "accuracy": 0.9310552763819095,
-        "error": 0.06894472361809045,
-        "falseColorRate": 0.5472312703583062
+        "falseColors": 113,
+        "accuracy": 0.9368844221105528,
+        "error": 0.06311557788944723,
+        "falseColorRate": 0.36807817589576547
       },
       "hcl": {
         "support": 4740,
-        "errors": 393,
+        "errors": 578,
         "plainSupport": 1228,
-        "falseColors": 193,
-        "accuracy": 0.9170886075949367,
-        "error": 0.08291139240506329,
-        "falseColorRate": 0.15716612377850162
+        "falseColors": 212,
+        "accuracy": 0.8780590717299578,
+        "error": 0.1219409282700422,
+        "falseColorRate": 0.17263843648208468
       },
       "r": {
         "support": 2035,
-        "errors": 515,
+        "errors": 535,
         "plainSupport": 833,
-        "falseColors": 175,
-        "accuracy": 0.7469287469287469,
-        "error": 0.25307125307125306,
-        "falseColorRate": 0.21008403361344538
+        "falseColors": 461,
+        "accuracy": 0.7371007371007371,
+        "error": 0.2628992628992629,
+        "falseColorRate": 0.553421368547419
       },
       "hack": {
         "support": 157,
-        "errors": 49,
+        "errors": 52,
         "plainSupport": 29,
         "falseColors": 25,
-        "accuracy": 0.6878980891719746,
-        "error": 0.31210191082802546,
+        "accuracy": 0.6687898089171975,
+        "error": 0.33121019108280253,
         "falseColorRate": 0.8620689655172413
       },
       "jinja": {
@@ -2456,92 +2462,92 @@
       },
       "glsl": {
         "support": 4571,
-        "errors": 613,
+        "errors": 232,
         "plainSupport": 1103,
-        "falseColors": 100,
-        "accuracy": 0.8658936775322686,
-        "error": 0.13410632246773135,
-        "falseColorRate": 0.09066183136899365
+        "falseColors": 173,
+        "accuracy": 0.9492452417414132,
+        "error": 0.05075475825858674,
+        "falseColorRate": 0.15684496826835903
       },
       "liquid": {
         "support": 123,
-        "errors": 68,
+        "errors": 67,
         "plainSupport": 76,
         "falseColors": 67,
-        "accuracy": 0.44715447154471544,
-        "error": 0.5528455284552846,
+        "accuracy": 0.4552845528455285,
+        "error": 0.5447154471544715,
         "falseColorRate": 0.881578947368421
       },
       "matlab": {
         "support": 155,
         "errors": 88,
         "plainSupport": 43,
-        "falseColors": 31,
+        "falseColors": 34,
         "accuracy": 0.432258064516129,
         "error": 0.567741935483871,
-        "falseColorRate": 0.7209302325581395
+        "falseColorRate": 0.7906976744186046
       },
       "solidity": {
         "support": 2360,
-        "errors": 130,
+        "errors": 131,
         "plainSupport": 191,
-        "falseColors": 55,
-        "accuracy": 0.9449152542372882,
-        "error": 0.05508474576271186,
-        "falseColorRate": 0.2879581151832461
+        "falseColors": 56,
+        "accuracy": 0.9444915254237288,
+        "error": 0.055508474576271186,
+        "falseColorRate": 0.2931937172774869
       },
       "gherkin": {
         "support": 98,
-        "errors": 38,
+        "errors": 42,
         "plainSupport": 59,
-        "falseColors": 3,
-        "accuracy": 0.6122448979591837,
-        "error": 0.3877551020408163,
-        "falseColorRate": 0.05084745762711865
+        "falseColors": 9,
+        "accuracy": 0.5714285714285714,
+        "error": 0.42857142857142855,
+        "falseColorRate": 0.15254237288135594
       },
       "awk": {
         "support": 107,
-        "errors": 30,
+        "errors": 41,
         "plainSupport": 43,
-        "falseColors": 21,
-        "accuracy": 0.719626168224299,
-        "error": 0.2803738317757009,
-        "falseColorRate": 0.4883720930232558
+        "falseColors": 33,
+        "accuracy": 0.6168224299065421,
+        "error": 0.38317757009345793,
+        "falseColorRate": 0.7674418604651163
       },
       "mdx": {
         "support": 352,
-        "errors": 138,
+        "errors": 152,
         "plainSupport": 112,
-        "falseColors": 68,
-        "accuracy": 0.6079545454545454,
-        "error": 0.39204545454545453,
-        "falseColorRate": 0.6071428571428571
+        "falseColors": 74,
+        "accuracy": 0.5681818181818181,
+        "error": 0.4318181818181818,
+        "falseColorRate": 0.6607142857142857
       },
       "markdown": {
         "support": 5769,
-        "errors": 1273,
+        "errors": 1171,
         "plainSupport": 2374,
-        "falseColors": 659,
-        "accuracy": 0.7793378401802739,
-        "error": 0.22066215981972612,
-        "falseColorRate": 0.2775905644481887
+        "falseColors": 624,
+        "accuracy": 0.797018547408563,
+        "error": 0.202981452591437,
+        "falseColorRate": 0.2628475147430497
       },
       "zig": {
         "support": 3895,
-        "errors": 861,
+        "errors": 702,
         "plainSupport": 1452,
-        "falseColors": 526,
-        "accuracy": 0.7789473684210526,
-        "error": 0.22105263157894736,
-        "falseColorRate": 0.3622589531680441
+        "falseColors": 404,
+        "accuracy": 0.8197689345314506,
+        "error": 0.18023106546854942,
+        "falseColorRate": 0.27823691460055094
       },
       "xml": {
         "support": 2007,
-        "errors": 112,
+        "errors": 110,
         "plainSupport": 340,
         "falseColors": 67,
-        "accuracy": 0.9441953163926258,
-        "error": 0.05580468360737419,
+        "accuracy": 0.9451918285999004,
+        "error": 0.05480817140009965,
         "falseColorRate": 0.19705882352941176
       },
       "json": {
@@ -2555,129 +2561,129 @@
       },
       "yaml": {
         "support": 1022,
-        "errors": 579,
+        "errors": 74,
         "plainSupport": 0,
         "falseColors": 0,
-        "accuracy": 0.4334637964774951,
-        "error": 0.5665362035225049,
+        "accuracy": 0.9275929549902153,
+        "error": 0.07240704500978473,
         "falseColorRate": null
       },
       "haskell": {
         "support": 423,
-        "errors": 196,
+        "errors": 142,
         "plainSupport": 182,
-        "falseColors": 96,
-        "accuracy": 0.5366430260047281,
-        "error": 0.46335697399527187,
-        "falseColorRate": 0.5274725274725275
+        "falseColors": 82,
+        "accuracy": 0.6643026004728132,
+        "error": 0.33569739952718675,
+        "falseColorRate": 0.45054945054945056
       },
       "wgsl": {
         "support": 558,
-        "errors": 39,
+        "errors": 40,
         "plainSupport": 114,
-        "falseColors": 24,
-        "accuracy": 0.9301075268817205,
-        "error": 0.06989247311827956,
-        "falseColorRate": 0.21052631578947367
+        "falseColors": 21,
+        "accuracy": 0.9283154121863799,
+        "error": 0.07168458781362007,
+        "falseColorRate": 0.18421052631578946
       },
       "less": {
         "support": 1908,
-        "errors": 278,
+        "errors": 187,
         "plainSupport": 558,
-        "falseColors": 172,
-        "accuracy": 0.8542976939203355,
-        "error": 0.14570230607966456,
-        "falseColorRate": 0.30824372759856633
+        "falseColors": 81,
+        "accuracy": 0.9019916142557652,
+        "error": 0.0980083857442348,
+        "falseColorRate": 0.14516129032258066
       },
       "proto": {
         "support": 4362,
-        "errors": 291,
+        "errors": 289,
         "plainSupport": 268,
-        "falseColors": 110,
-        "accuracy": 0.9332874828060522,
-        "error": 0.06671251719394773,
-        "falseColorRate": 0.41044776119402987
+        "falseColors": 116,
+        "accuracy": 0.9337459880788629,
+        "error": 0.0662540119211371,
+        "falseColorRate": 0.43283582089552236
       },
       "graphql": {
         "support": 217,
-        "errors": 114,
+        "errors": 81,
         "plainSupport": 70,
-        "falseColors": 13,
-        "accuracy": 0.4746543778801844,
-        "error": 0.5253456221198156,
-        "falseColorRate": 0.18571428571428572
+        "falseColors": 20,
+        "accuracy": 0.6267281105990783,
+        "error": 0.37327188940092165,
+        "falseColorRate": 0.2857142857142857
       },
       "toml": {
         "support": 1551,
-        "errors": 79,
+        "errors": 75,
         "plainSupport": 172,
-        "falseColors": 43,
-        "accuracy": 0.9490651192778853,
-        "error": 0.050934880722114766,
-        "falseColorRate": 0.25
+        "falseColors": 36,
+        "accuracy": 0.9516441005802708,
+        "error": 0.048355899419729204,
+        "falseColorRate": 0.20930232558139536
       },
       "scala": {
         "support": 384,
-        "errors": 50,
+        "errors": 49,
         "plainSupport": 105,
-        "falseColors": 18,
-        "accuracy": 0.8697916666666666,
-        "error": 0.13020833333333334,
-        "falseColorRate": 0.17142857142857143
+        "falseColors": 17,
+        "accuracy": 0.8723958333333334,
+        "error": 0.12760416666666666,
+        "falseColorRate": 0.1619047619047619
       },
       "groovy": {
         "support": 370,
-        "errors": 113,
+        "errors": 100,
         "plainSupport": 87,
-        "falseColors": 52,
-        "accuracy": 0.6945945945945946,
-        "error": 0.3054054054054054,
-        "falseColorRate": 0.5977011494252874
+        "falseColors": 51,
+        "accuracy": 0.7297297297297297,
+        "error": 0.2702702702702703,
+        "falseColorRate": 0.5862068965517241
       },
       "vala": {
         "support": 1837,
-        "errors": 984,
+        "errors": 1003,
         "plainSupport": 924,
         "falseColors": 745,
-        "accuracy": 0.46434403919433864,
-        "error": 0.5356559608056614,
+        "accuracy": 0.4540010887316277,
+        "error": 0.5459989112683723,
         "falseColorRate": 0.8062770562770563
       },
       "qml": {
         "support": 141,
-        "errors": 54,
+        "errors": 48,
         "plainSupport": 67,
-        "falseColors": 50,
-        "accuracy": 0.6170212765957447,
-        "error": 0.3829787234042553,
-        "falseColorRate": 0.746268656716418
+        "falseColors": 43,
+        "accuracy": 0.6595744680851063,
+        "error": 0.3404255319148936,
+        "falseColorRate": 0.6417910447761194
       },
       "apex": {
         "support": 1283,
-        "errors": 31,
+        "errors": 23,
         "plainSupport": 50,
-        "falseColors": 2,
-        "accuracy": 0.9758378799688231,
-        "error": 0.024162120031176928,
-        "falseColorRate": 0.04
+        "falseColors": 5,
+        "accuracy": 0.9820732657833203,
+        "error": 0.017926734216679657,
+        "falseColorRate": 0.1
       },
       "c3": {
         "support": 4323,
-        "errors": 932,
+        "errors": 814,
         "plainSupport": 889,
-        "falseColors": 19,
-        "accuracy": 0.7844089752486699,
-        "error": 0.2155910247513301,
-        "falseColorRate": 0.021372328458942633
+        "falseColors": 26,
+        "accuracy": 0.811704834605598,
+        "error": 0.18829516539440203,
+        "falseColorRate": 0.02924634420697413
       },
       "d": {
         "support": 4538,
-        "errors": 1206,
+        "errors": 889,
         "plainSupport": 1272,
-        "falseColors": 814,
-        "accuracy": 0.7342441604230938,
-        "error": 0.2657558395769061,
-        "falseColorRate": 0.639937106918239
+        "falseColors": 263,
+        "accuracy": 0.8040987219039224,
+        "error": 0.19590127809607757,
+        "falseColorRate": 0.20676100628930819
       },
       "odin": {
         "support": 487,
@@ -2690,120 +2696,120 @@
       },
       "gdscript": {
         "support": 1119,
-        "errors": 135,
+        "errors": 143,
         "plainSupport": 320,
-        "falseColors": 83,
-        "accuracy": 0.8793565683646113,
-        "error": 0.12064343163538874,
-        "falseColorRate": 0.259375
+        "falseColors": 84,
+        "accuracy": 0.8722073279714031,
+        "error": 0.12779267202859695,
+        "falseColorRate": 0.2625
       },
       "nim": {
         "support": 5890,
-        "errors": 973,
+        "errors": 1007,
         "plainSupport": 1276,
-        "falseColors": 441,
-        "accuracy": 0.8348047538200339,
-        "error": 0.16519524617996603,
-        "falseColorRate": 0.3456112852664577
+        "falseColors": 303,
+        "accuracy": 0.8290322580645162,
+        "error": 0.17096774193548386,
+        "falseColorRate": 0.23746081504702193
       },
       "razor": {
         "support": 1169,
-        "errors": 465,
+        "errors": 639,
         "plainSupport": 830,
-        "falseColors": 340,
-        "accuracy": 0.602224123182207,
-        "error": 0.397775876817793,
-        "falseColorRate": 0.40963855421686746
+        "falseColors": 602,
+        "accuracy": 0.4533789563729683,
+        "error": 0.5466210436270317,
+        "falseColorRate": 0.7253012048192771
       },
       "actionscript-3": {
         "support": 1784,
-        "errors": 154,
+        "errors": 152,
         "plainSupport": 127,
-        "falseColors": 102,
-        "accuracy": 0.9136771300448431,
-        "error": 0.08632286995515695,
-        "falseColorRate": 0.8031496062992126
+        "falseColors": 104,
+        "accuracy": 0.9147982062780269,
+        "error": 0.08520179372197309,
+        "falseColorRate": 0.8188976377952756
       },
       "haxe": {
         "support": 2425,
-        "errors": 387,
+        "errors": 238,
         "plainSupport": 741,
-        "falseColors": 332,
-        "accuracy": 0.8404123711340206,
-        "error": 0.15958762886597938,
-        "falseColorRate": 0.44804318488529016
+        "falseColors": 194,
+        "accuracy": 0.9018556701030928,
+        "error": 0.09814432989690722,
+        "falseColorRate": 0.26180836707152494
       },
       "bicep": {
         "support": 600,
-        "errors": 163,
+        "errors": 158,
         "plainSupport": 281,
-        "falseColors": 142,
-        "accuracy": 0.7283333333333333,
-        "error": 0.27166666666666667,
-        "falseColorRate": 0.505338078291815
+        "falseColors": 124,
+        "accuracy": 0.7366666666666667,
+        "error": 0.2633333333333333,
+        "falseColorRate": 0.4412811387900356
       },
       "coffeescript": {
         "support": 2885,
-        "errors": 281,
+        "errors": 292,
         "plainSupport": 494,
-        "falseColors": 109,
-        "accuracy": 0.9025996533795494,
-        "error": 0.0974003466204506,
-        "falseColorRate": 0.22064777327935223
+        "falseColors": 96,
+        "accuracy": 0.8987868284228769,
+        "error": 0.10121317157712305,
+        "falseColorRate": 0.19433198380566802
       },
       "system-verilog": {
         "support": 3069,
-        "errors": 756,
+        "errors": 648,
         "plainSupport": 1086,
-        "falseColors": 451,
-        "accuracy": 0.7536656891495601,
-        "error": 0.24633431085043989,
-        "falseColorRate": 0.4152854511970534
+        "falseColors": 306,
+        "accuracy": 0.7888563049853372,
+        "error": 0.21114369501466276,
+        "falseColorRate": 0.281767955801105
       },
       "wasm": {
         "support": 745,
-        "errors": 72,
+        "errors": 55,
         "plainSupport": 32,
-        "falseColors": 15,
-        "accuracy": 0.9033557046979865,
-        "error": 0.09664429530201342,
-        "falseColorRate": 0.46875
+        "falseColors": 2,
+        "accuracy": 0.9261744966442953,
+        "error": 0.0738255033557047,
+        "falseColorRate": 0.0625
       },
       "nginx": {
         "support": 814,
-        "errors": 95,
+        "errors": 90,
         "plainSupport": 124,
-        "falseColors": 60,
-        "accuracy": 0.8832923832923834,
-        "error": 0.1167076167076167,
-        "falseColorRate": 0.4838709677419355
+        "falseColors": 47,
+        "accuracy": 0.8894348894348895,
+        "error": 0.11056511056511056,
+        "falseColorRate": 0.3790322580645161
       },
       "prisma": {
         "support": 3337,
-        "errors": 686,
+        "errors": 672,
         "plainSupport": 718,
-        "falseColors": 400,
-        "accuracy": 0.7944261312556188,
-        "error": 0.2055738687443812,
-        "falseColorRate": 0.5571030640668524
+        "falseColors": 238,
+        "accuracy": 0.7986215163320347,
+        "error": 0.20137848366796524,
+        "falseColorRate": 0.33147632311977715
       },
       "ada": {
         "support": 102,
-        "errors": 52,
+        "errors": 27,
         "plainSupport": 33,
-        "falseColors": 9,
-        "accuracy": 0.4901960784313726,
-        "error": 0.5098039215686274,
-        "falseColorRate": 0.2727272727272727
+        "falseColors": 8,
+        "accuracy": 0.7352941176470589,
+        "error": 0.2647058823529412,
+        "falseColorRate": 0.24242424242424243
       },
       "angular-html": {
         "support": 8121,
-        "errors": 90,
+        "errors": 134,
         "plainSupport": 613,
-        "falseColors": 24,
-        "accuracy": 0.9889176209826376,
-        "error": 0.011082379017362394,
-        "falseColorRate": 0.03915171288743882
+        "falseColors": 55,
+        "accuracy": 0.9834995690185938,
+        "error": 0.01650043098140623,
+        "falseColorRate": 0.08972267536704731
       },
       "angular-ts": {
         "support": 62,
@@ -2816,329 +2822,329 @@
       },
       "vb": {
         "support": 3812,
-        "errors": 2556,
+        "errors": 2246,
         "plainSupport": 1104,
-        "falseColors": 453,
-        "accuracy": 0.329485834207765,
-        "error": 0.670514165792235,
-        "falseColorRate": 0.41032608695652173
+        "falseColors": 427,
+        "accuracy": 0.4108079748163693,
+        "error": 0.5891920251836307,
+        "falseColorRate": 0.3867753623188406
       },
       "puppet": {
         "support": 2532,
-        "errors": 684,
+        "errors": 784,
         "plainSupport": 893,
-        "falseColors": 517,
-        "accuracy": 0.7298578199052133,
-        "error": 0.27014218009478674,
-        "falseColorRate": 0.5789473684210527
+        "falseColors": 616,
+        "accuracy": 0.6903633491311216,
+        "error": 0.30963665086887837,
+        "falseColorRate": 0.6898096304591266
       },
       "julia": {
         "support": 362,
-        "errors": 86,
+        "errors": 88,
         "plainSupport": 125,
-        "falseColors": 67,
-        "accuracy": 0.7624309392265194,
-        "error": 0.23756906077348067,
-        "falseColorRate": 0.536
+        "falseColors": 65,
+        "accuracy": 0.7569060773480663,
+        "error": 0.2430939226519337,
+        "falseColorRate": 0.52
       }
     },
-    "weightedError": 0.07598502807686021,
+    "weightedError": 0.07460710734372053,
     "perFamily": {
       "actionscript": {
         "support": 1784,
-        "errors": 154,
+        "errors": 152,
         "plainSupport": 127,
-        "falseColors": 102,
-        "error": 0.08632286995515695,
-        "falseColorRate": 0.8031496062992126
+        "falseColors": 104,
+        "error": 0.08520179372197309,
+        "falseColorRate": 0.8188976377952756
       },
       "ada": {
         "support": 102,
-        "errors": 52,
+        "errors": 27,
         "plainSupport": 33,
-        "falseColors": 9,
-        "error": 0.5098039215686274,
-        "falseColorRate": 0.2727272727272727
+        "falseColors": 8,
+        "error": 0.2647058823529412,
+        "falseColorRate": 0.24242424242424243
       },
       "apex": {
         "support": 1283,
-        "errors": 31,
+        "errors": 23,
         "plainSupport": 50,
-        "falseColors": 2,
-        "error": 0.024162120031176928,
-        "falseColorRate": 0.04
+        "falseColors": 5,
+        "error": 0.017926734216679657,
+        "falseColorRate": 0.1
       },
       "assembly": {
         "support": 3074,
-        "errors": 1365,
+        "errors": 1407,
         "plainSupport": 967,
-        "falseColors": 836,
-        "error": 0.44404684450227716,
-        "falseColorRate": 0.8645294725956567
+        "falseColors": 845,
+        "error": 0.45770982433311647,
+        "falseColorRate": 0.8738366080661841
       },
       "astro": {
         "support": 6603,
-        "errors": 271,
+        "errors": 301,
         "plainSupport": 1675,
-        "falseColors": 145,
-        "error": 0.041041950628502195,
-        "falseColorRate": 0.08656716417910448
+        "falseColors": 154,
+        "error": 0.04558533999697107,
+        "falseColorRate": 0.09194029850746269
       },
       "awk": {
         "support": 107,
-        "errors": 30,
+        "errors": 41,
         "plainSupport": 43,
-        "falseColors": 21,
-        "error": 0.2803738317757009,
-        "falseColorRate": 0.4883720930232558
+        "falseColors": 33,
+        "error": 0.38317757009345793,
+        "falseColorRate": 0.7674418604651163
       },
       "batchfile": {
         "support": 4683,
-        "errors": 841,
+        "errors": 788,
         "plainSupport": 1939,
-        "falseColors": 480,
-        "error": 0.1795857356395473,
-        "falseColorRate": 0.2475502836513667
+        "falseColors": 518,
+        "error": 0.1682682041426436,
+        "falseColorRate": 0.26714801444043323
       },
       "bicep": {
         "support": 600,
-        "errors": 163,
+        "errors": 158,
         "plainSupport": 281,
-        "falseColors": 142,
-        "error": 0.27166666666666667,
-        "falseColorRate": 0.505338078291815
+        "falseColors": 124,
+        "error": 0.2633333333333333,
+        "falseColorRate": 0.4412811387900356
       },
       "c": {
         "support": 13401,
-        "errors": 486,
+        "errors": 462,
         "plainSupport": 1645,
-        "falseColors": 177,
-        "error": 0.03626595030221625,
-        "falseColorRate": 0.10759878419452888
+        "falseColors": 169,
+        "error": 0.03447503917618088,
+        "falseColorRate": 0.10273556231003039
       },
       "c3": {
         "support": 4323,
-        "errors": 932,
+        "errors": 814,
         "plainSupport": 889,
-        "falseColors": 19,
-        "error": 0.2155910247513301,
-        "falseColorRate": 0.021372328458942633
+        "falseColors": 26,
+        "error": 0.18829516539440203,
+        "falseColorRate": 0.02924634420697413
       },
       "cmake": {
         "support": 12094,
-        "errors": 438,
+        "errors": 501,
         "plainSupport": 3594,
-        "falseColors": 141,
-        "error": 0.036216305606085665,
-        "falseColorRate": 0.03923205342237062
+        "falseColors": 177,
+        "error": 0.041425500248056885,
+        "falseColorRate": 0.049248747913188645
       },
       "coffeescript": {
         "support": 2885,
-        "errors": 281,
+        "errors": 292,
         "plainSupport": 494,
-        "falseColors": 109,
-        "error": 0.0974003466204506,
-        "falseColorRate": 0.22064777327935223
+        "falseColors": 96,
+        "error": 0.10121317157712305,
+        "falseColorRate": 0.19433198380566802
       },
       "cpp": {
         "support": 4909,
-        "errors": 252,
+        "errors": 245,
         "plainSupport": 639,
-        "falseColors": 91,
-        "error": 0.051334283968221636,
-        "falseColorRate": 0.14241001564945227
+        "falseColors": 52,
+        "error": 0.04990833163577103,
+        "falseColorRate": 0.081377151799687
       },
       "csharp": {
         "support": 11625,
-        "errors": 1072,
+        "errors": 1191,
         "plainSupport": 1262,
-        "falseColors": 120,
-        "error": 0.09221505376344086,
-        "falseColorRate": 0.09508716323296355
+        "falseColors": 100,
+        "error": 0.10245161290322581,
+        "falseColorRate": 0.07923930269413629
       },
       "css": {
         "support": 32404,
-        "errors": 3482,
+        "errors": 2998,
         "plainSupport": 9281,
-        "falseColors": 1515,
-        "error": 0.10745586964572275,
-        "falseColorRate": 0.16323672018101498
+        "falseColors": 1390,
+        "error": 0.09251944204419207,
+        "falseColorRate": 0.14976834392845598
       },
       "cuda": {
         "support": 2875,
-        "errors": 243,
+        "errors": 252,
         "plainSupport": 539,
-        "falseColors": 58,
-        "error": 0.08452173913043479,
-        "falseColorRate": 0.10760667903525047
+        "falseColors": 50,
+        "error": 0.08765217391304347,
+        "falseColorRate": 0.09276437847866419
       },
       "cython": {
         "support": 655,
-        "errors": 42,
+        "errors": 58,
         "plainSupport": 208,
-        "falseColors": 18,
-        "error": 0.06412213740458016,
-        "falseColorRate": 0.08653846153846154
+        "falseColors": 33,
+        "error": 0.08854961832061069,
+        "falseColorRate": 0.15865384615384615
       },
       "d": {
         "support": 4538,
-        "errors": 1206,
+        "errors": 889,
         "plainSupport": 1272,
-        "falseColors": 814,
-        "error": 0.2657558395769061,
-        "falseColorRate": 0.639937106918239
+        "falseColors": 263,
+        "error": 0.19590127809607757,
+        "falseColorRate": 0.20676100628930819
       },
       "dart": {
         "support": 4975,
-        "errors": 343,
+        "errors": 314,
         "plainSupport": 307,
-        "falseColors": 168,
-        "error": 0.06894472361809045,
-        "falseColorRate": 0.5472312703583062
+        "falseColors": 113,
+        "error": 0.06311557788944723,
+        "falseColorRate": 0.36807817589576547
       },
       "diff": {
         "support": 2403,
-        "errors": 136,
+        "errors": 165,
         "plainSupport": 2217,
-        "falseColors": 94,
-        "error": 0.05659592176446109,
-        "falseColorRate": 0.042399639152007215
+        "falseColors": 117,
+        "error": 0.0686641697877653,
+        "falseColorRate": 0.05277401894451962
       },
       "dockerfile": {
         "support": 4313,
-        "errors": 300,
+        "errors": 302,
         "plainSupport": 2851,
-        "falseColors": 134,
-        "error": 0.06955715279387897,
-        "falseColorRate": 0.04700105226236408
+        "falseColors": 133,
+        "error": 0.07002086714583816,
+        "falseColorRate": 0.04665029814100315
       },
       "emacs-lisp": {
         "support": 5887,
-        "errors": 2139,
+        "errors": 1953,
         "plainSupport": 1212,
-        "falseColors": 960,
-        "error": 0.36334295906234076,
-        "falseColorRate": 0.7920792079207921
+        "falseColors": 774,
+        "error": 0.33174791914387636,
+        "falseColorRate": 0.6386138613861386
       },
       "fortran": {
         "support": 2907,
-        "errors": 541,
+        "errors": 598,
         "plainSupport": 757,
-        "falseColors": 117,
-        "error": 0.18610251117991056,
-        "falseColorRate": 0.154557463672391
+        "falseColors": 65,
+        "error": 0.20571035431716547,
+        "falseColorRate": 0.08586525759577279
       },
       "gdscript": {
         "support": 1119,
-        "errors": 135,
+        "errors": 143,
         "plainSupport": 320,
-        "falseColors": 83,
-        "error": 0.12064343163538874,
-        "falseColorRate": 0.259375
+        "falseColors": 84,
+        "error": 0.12779267202859695,
+        "falseColorRate": 0.2625
       },
       "gherkin": {
         "support": 98,
-        "errors": 38,
+        "errors": 42,
         "plainSupport": 59,
-        "falseColors": 3,
-        "error": 0.3877551020408163,
-        "falseColorRate": 0.05084745762711865
+        "falseColors": 9,
+        "error": 0.42857142857142855,
+        "falseColorRate": 0.15254237288135594
       },
       "glsl": {
         "support": 4571,
-        "errors": 613,
+        "errors": 232,
         "plainSupport": 1103,
-        "falseColors": 100,
-        "error": 0.13410632246773135,
-        "falseColorRate": 0.09066183136899365
+        "falseColors": 173,
+        "error": 0.05075475825858674,
+        "falseColorRate": 0.15684496826835903
       },
       "go": {
         "support": 13990,
-        "errors": 674,
+        "errors": 781,
         "plainSupport": 1468,
-        "falseColors": 186,
-        "error": 0.04817726947819871,
-        "falseColorRate": 0.12670299727520437
+        "falseColors": 194,
+        "error": 0.05582558970693352,
+        "falseColorRate": 0.13215258855585832
       },
       "graphql": {
         "support": 217,
-        "errors": 114,
+        "errors": 81,
         "plainSupport": 70,
-        "falseColors": 13,
-        "error": 0.5253456221198156,
-        "falseColorRate": 0.18571428571428572
+        "falseColors": 20,
+        "error": 0.37327188940092165,
+        "falseColorRate": 0.2857142857142857
       },
       "groovy": {
         "support": 370,
-        "errors": 113,
+        "errors": 100,
         "plainSupport": 87,
-        "falseColors": 52,
-        "error": 0.3054054054054054,
-        "falseColorRate": 0.5977011494252874
+        "falseColors": 51,
+        "error": 0.2702702702702703,
+        "falseColorRate": 0.5862068965517241
       },
       "hack": {
         "support": 157,
-        "errors": 49,
+        "errors": 52,
         "plainSupport": 29,
         "falseColors": 25,
-        "error": 0.31210191082802546,
+        "error": 0.33121019108280253,
         "falseColorRate": 0.8620689655172413
       },
       "haskell": {
         "support": 423,
-        "errors": 196,
+        "errors": 142,
         "plainSupport": 182,
-        "falseColors": 96,
-        "error": 0.46335697399527187,
-        "falseColorRate": 0.5274725274725275
+        "falseColors": 82,
+        "error": 0.33569739952718675,
+        "falseColorRate": 0.45054945054945056
       },
       "haxe": {
         "support": 2425,
-        "errors": 387,
+        "errors": 238,
         "plainSupport": 741,
-        "falseColors": 332,
-        "error": 0.15958762886597938,
-        "falseColorRate": 0.44804318488529016
+        "falseColors": 194,
+        "error": 0.09814432989690722,
+        "falseColorRate": 0.26180836707152494
       },
       "hcl": {
         "support": 4740,
-        "errors": 393,
+        "errors": 578,
         "plainSupport": 1228,
-        "falseColors": 193,
-        "error": 0.08291139240506329,
-        "falseColorRate": 0.15716612377850162
+        "falseColors": 212,
+        "error": 0.1219409282700422,
+        "falseColorRate": 0.17263843648208468
       },
       "hlsl": {
         "support": 4251,
-        "errors": 369,
+        "errors": 359,
         "plainSupport": 834,
-        "falseColors": 300,
-        "error": 0.08680310515172901,
-        "falseColorRate": 0.3597122302158273
+        "falseColors": 287,
+        "error": 0.08445071747824041,
+        "falseColorRate": 0.3441247002398082
       },
       "html": {
         "support": 19138,
-        "errors": 723,
+        "errors": 984,
         "plainSupport": 3325,
-        "falseColors": 427,
-        "error": 0.0377782422405685,
-        "falseColorRate": 0.12842105263157894
+        "falseColors": 663,
+        "error": 0.05141603093322186,
+        "falseColorRate": 0.1993984962406015
       },
       "java": {
         "support": 13406,
-        "errors": 843,
+        "errors": 615,
         "plainSupport": 923,
-        "falseColors": 83,
-        "error": 0.06288229151126361,
-        "falseColorRate": 0.08992416034669556
+        "falseColors": 123,
+        "error": 0.0458749813516336,
+        "falseColorRate": 0.13326110509209102
       },
       "javascript": {
         "support": 50654,
-        "errors": 971,
+        "errors": 1012,
         "plainSupport": 10870,
-        "falseColors": 241,
-        "error": 0.019169266000710703,
-        "falseColorRate": 0.022171113155473782
+        "falseColors": 275,
+        "error": 0.01997867888024638,
+        "falseColorRate": 0.025298988040478382
       },
       "json": {
         "support": 605,
@@ -3150,43 +3156,43 @@
       },
       "julia": {
         "support": 362,
-        "errors": 86,
+        "errors": 88,
         "plainSupport": 125,
-        "falseColors": 67,
-        "error": 0.23756906077348067,
-        "falseColorRate": 0.536
+        "falseColors": 65,
+        "error": 0.2430939226519337,
+        "falseColorRate": 0.52
       },
       "kotlin": {
         "support": 8096,
-        "errors": 814,
+        "errors": 954,
         "plainSupport": 2703,
-        "falseColors": 426,
-        "error": 0.10054347826086957,
-        "falseColorRate": 0.15760266370699222
+        "falseColors": 552,
+        "error": 0.11783596837944664,
+        "falseColorRate": 0.20421753607103219
       },
       "lua": {
         "support": 6084,
-        "errors": 1696,
+        "errors": 1389,
         "plainSupport": 1553,
-        "falseColors": 440,
-        "error": 0.2787639710716634,
-        "falseColorRate": 0.28332260141661303
+        "falseColors": 400,
+        "error": 0.22830374753451677,
+        "falseColorRate": 0.25756600128783
       },
       "m4": {
         "support": 709,
-        "errors": 154,
+        "errors": 194,
         "plainSupport": 57,
-        "falseColors": 30,
-        "error": 0.21720733427362482,
-        "falseColorRate": 0.5263157894736842
+        "falseColors": 22,
+        "error": 0.2736248236953456,
+        "falseColorRate": 0.38596491228070173
       },
       "makefile": {
         "support": 10693,
-        "errors": 778,
+        "errors": 705,
         "plainSupport": 4708,
-        "falseColors": 432,
-        "error": 0.07275787898625269,
-        "falseColorRate": 0.09175870858113849
+        "falseColors": 379,
+        "error": 0.06593098288600019,
+        "falseColorRate": 0.08050127442650808
       },
       "mako": {
         "support": 158,
@@ -3198,67 +3204,67 @@
       },
       "markdown": {
         "support": 6121,
-        "errors": 1411,
+        "errors": 1323,
         "plainSupport": 2486,
-        "falseColors": 727,
-        "error": 0.23051788923378533,
-        "falseColorRate": 0.2924376508447305
+        "falseColors": 698,
+        "error": 0.21614115340630616,
+        "falseColorRate": 0.2807723250201126
       },
       "matlab": {
         "support": 155,
         "errors": 88,
         "plainSupport": 43,
-        "falseColors": 31,
+        "falseColors": 34,
         "error": 0.567741935483871,
-        "falseColorRate": 0.7209302325581395
+        "falseColorRate": 0.7906976744186046
       },
       "meson": {
         "support": 1076,
-        "errors": 41,
+        "errors": 39,
         "plainSupport": 210,
-        "falseColors": 37,
-        "error": 0.03810408921933085,
-        "falseColorRate": 0.1761904761904762
+        "falseColors": 32,
+        "error": 0.0362453531598513,
+        "falseColorRate": 0.1523809523809524
       },
       "nginx": {
         "support": 814,
-        "errors": 95,
+        "errors": 90,
         "plainSupport": 124,
-        "falseColors": 60,
-        "error": 0.1167076167076167,
-        "falseColorRate": 0.4838709677419355
+        "falseColors": 47,
+        "error": 0.11056511056511056,
+        "falseColorRate": 0.3790322580645161
       },
       "nim": {
         "support": 5890,
-        "errors": 973,
+        "errors": 1007,
         "plainSupport": 1276,
-        "falseColors": 441,
-        "error": 0.16519524617996603,
-        "falseColorRate": 0.3456112852664577
+        "falseColors": 303,
+        "error": 0.17096774193548386,
+        "falseColorRate": 0.23746081504702193
       },
       "nix": {
         "support": 1322,
-        "errors": 298,
+        "errors": 296,
         "plainSupport": 224,
-        "falseColors": 38,
-        "error": 0.2254160363086233,
-        "falseColorRate": 0.16964285714285715
+        "falseColors": 29,
+        "error": 0.22390317700453857,
+        "falseColorRate": 0.12946428571428573
       },
       "objective-c": {
         "support": 3262,
-        "errors": 501,
+        "errors": 484,
         "plainSupport": 587,
-        "falseColors": 205,
-        "error": 0.15358675659104842,
-        "falseColorRate": 0.3492333901192504
+        "falseColors": 112,
+        "error": 0.1483752299202943,
+        "falseColorRate": 0.19080068143100512
       },
       "objective-cpp": {
         "support": 384,
         "errors": 46,
         "plainSupport": 46,
-        "falseColors": 21,
+        "falseColors": 13,
         "error": 0.11979166666666667,
-        "falseColorRate": 0.45652173913043476
+        "falseColorRate": 0.2826086956521739
       },
       "odin": {
         "support": 487,
@@ -3270,187 +3276,187 @@
       },
       "perl": {
         "support": 2226,
-        "errors": 812,
+        "errors": 870,
         "plainSupport": 853,
-        "falseColors": 585,
-        "error": 0.36477987421383645,
-        "falseColorRate": 0.6858147713950762
+        "falseColors": 600,
+        "error": 0.3908355795148248,
+        "falseColorRate": 0.7033997655334114
       },
       "php": {
         "support": 11483,
-        "errors": 1025,
+        "errors": 1020,
         "plainSupport": 925,
-        "falseColors": 124,
-        "error": 0.0892623878777323,
-        "falseColorRate": 0.13405405405405404
+        "falseColors": 84,
+        "error": 0.0888269615954019,
+        "falseColorRate": 0.09081081081081081
       },
       "plist": {
         "support": 674,
-        "errors": 51,
+        "errors": 52,
         "plainSupport": 167,
-        "falseColors": 45,
-        "error": 0.07566765578635015,
-        "falseColorRate": 0.2694610778443114
+        "falseColors": 48,
+        "error": 0.0771513353115727,
+        "falseColorRate": 0.2874251497005988
       },
       "plpgsql": {
         "support": 3727,
-        "errors": 1162,
+        "errors": 1083,
         "plainSupport": 1228,
-        "falseColors": 348,
-        "error": 0.3117789106519989,
-        "falseColorRate": 0.28338762214983715
+        "falseColors": 382,
+        "error": 0.2905822377247116,
+        "falseColorRate": 0.31107491856677527
       },
       "powershell": {
         "support": 6071,
-        "errors": 554,
+        "errors": 568,
         "plainSupport": 827,
-        "falseColors": 167,
-        "error": 0.09125350024707626,
-        "falseColorRate": 0.20193470374848851
+        "falseColors": 182,
+        "error": 0.09355954537967386,
+        "falseColorRate": 0.22007255139056833
       },
       "prisma": {
         "support": 3337,
-        "errors": 686,
+        "errors": 672,
         "plainSupport": 718,
-        "falseColors": 400,
-        "error": 0.2055738687443812,
-        "falseColorRate": 0.5571030640668524
+        "falseColors": 238,
+        "error": 0.20137848366796524,
+        "falseColorRate": 0.33147632311977715
       },
       "procfile": {
         "support": 193,
-        "errors": 82,
+        "errors": 36,
         "plainSupport": 2,
         "falseColors": 1,
-        "error": 0.42487046632124353,
+        "error": 0.18652849740932642,
         "falseColorRate": 0.5
       },
       "protobuf": {
         "support": 4362,
-        "errors": 291,
+        "errors": 289,
         "plainSupport": 268,
-        "falseColors": 110,
-        "error": 0.06671251719394773,
-        "falseColorRate": 0.41044776119402987
+        "falseColors": 116,
+        "error": 0.0662540119211371,
+        "falseColorRate": 0.43283582089552236
       },
       "puppet": {
         "support": 2532,
-        "errors": 684,
+        "errors": 784,
         "plainSupport": 893,
-        "falseColors": 517,
-        "error": 0.27014218009478674,
-        "falseColorRate": 0.5789473684210527
+        "falseColors": 616,
+        "error": 0.30963665086887837,
+        "falseColorRate": 0.6898096304591266
       },
       "python": {
         "support": 27039,
-        "errors": 621,
+        "errors": 724,
         "plainSupport": 4444,
-        "falseColors": 144,
-        "error": 0.022966825696216577,
-        "falseColorRate": 0.032403240324032405
+        "falseColors": 196,
+        "error": 0.02677613817079034,
+        "falseColorRate": 0.04410441044104411
       },
       "qml": {
         "support": 141,
-        "errors": 54,
+        "errors": 48,
         "plainSupport": 67,
-        "falseColors": 50,
-        "error": 0.3829787234042553,
-        "falseColorRate": 0.746268656716418
+        "falseColors": 43,
+        "error": 0.3404255319148936,
+        "falseColorRate": 0.6417910447761194
       },
       "r": {
         "support": 2035,
-        "errors": 515,
+        "errors": 535,
         "plainSupport": 833,
-        "falseColors": 175,
-        "error": 0.25307125307125306,
-        "falseColorRate": 0.21008403361344538
+        "falseColors": 461,
+        "error": 0.2628992628992629,
+        "falseColorRate": 0.553421368547419
       },
       "razor": {
         "support": 1169,
-        "errors": 465,
+        "errors": 639,
         "plainSupport": 830,
-        "falseColors": 340,
-        "error": 0.397775876817793,
-        "falseColorRate": 0.40963855421686746
+        "falseColors": 602,
+        "error": 0.5466210436270317,
+        "falseColorRate": 0.7253012048192771
       },
       "rss": {
         "support": 127,
-        "errors": 4,
+        "errors": 1,
         "plainSupport": 52,
-        "falseColors": 4,
-        "error": 0.031496062992125984,
-        "falseColorRate": 0.07692307692307693
+        "falseColors": 1,
+        "error": 0.007874015748031496,
+        "falseColorRate": 0.019230769230769232
       },
       "ruby": {
         "support": 10017,
-        "errors": 1594,
+        "errors": 1545,
         "plainSupport": 603,
-        "falseColors": 151,
-        "error": 0.15912947988419687,
-        "falseColorRate": 0.2504145936981758
+        "falseColors": 158,
+        "error": 0.1542377957472297,
+        "falseColorRate": 0.2620232172470978
       },
       "rust": {
         "support": 15496,
-        "errors": 653,
+        "errors": 814,
         "plainSupport": 1394,
-        "falseColors": 135,
-        "error": 0.04213990707279298,
-        "falseColorRate": 0.09684361549497848
+        "falseColors": 96,
+        "error": 0.05252968508002065,
+        "falseColorRate": 0.06886657101865136
       },
       "scala": {
         "support": 384,
-        "errors": 50,
+        "errors": 49,
         "plainSupport": 105,
-        "falseColors": 18,
-        "error": 0.13020833333333334,
-        "falseColorRate": 0.17142857142857143
+        "falseColors": 17,
+        "error": 0.12760416666666666,
+        "falseColorRate": 0.1619047619047619
       },
       "shaderlab": {
         "support": 2987,
-        "errors": 823,
+        "errors": 1144,
         "plainSupport": 1923,
-        "falseColors": 311,
-        "error": 0.2755272849012387,
-        "falseColorRate": 0.16172646905876234
+        "falseColors": 632,
+        "error": 0.3829929695346502,
+        "falseColorRate": 0.328653146125845
       },
       "shell": {
         "support": 14210,
-        "errors": 1006,
+        "errors": 980,
         "plainSupport": 459,
-        "falseColors": 161,
-        "error": 0.07079521463757917,
-        "falseColorRate": 0.35076252723311546
+        "falseColors": 187,
+        "error": 0.06896551724137931,
+        "falseColorRate": 0.4074074074074074
       },
       "smarty": {
         "support": 123,
-        "errors": 68,
+        "errors": 67,
         "plainSupport": 76,
         "falseColors": 67,
-        "error": 0.5528455284552846,
+        "error": 0.5447154471544715,
         "falseColorRate": 0.881578947368421
       },
       "solidity": {
         "support": 2360,
-        "errors": 130,
+        "errors": 131,
         "plainSupport": 191,
-        "falseColors": 55,
-        "error": 0.05508474576271186,
-        "falseColorRate": 0.2879581151832461
+        "falseColors": 56,
+        "error": 0.055508474576271186,
+        "falseColorRate": 0.2931937172774869
       },
       "starlark": {
         "support": 7013,
-        "errors": 171,
+        "errors": 274,
         "plainSupport": 241,
-        "falseColors": 13,
-        "error": 0.024383288179095963,
-        "falseColorRate": 0.05394190871369295
+        "falseColors": 17,
+        "error": 0.03907029801796663,
+        "falseColorRate": 0.07053941908713693
       },
       "svelte": {
         "support": 6180,
-        "errors": 232,
+        "errors": 253,
         "plainSupport": 818,
-        "falseColors": 50,
-        "error": 0.037540453074433655,
-        "falseColorRate": 0.061124694376528114
+        "falseColors": 72,
+        "error": 0.04093851132686084,
+        "falseColorRate": 0.08801955990220049
       },
       "svg": {
         "support": 464,
@@ -3462,91 +3468,91 @@
       },
       "swift": {
         "support": 10514,
-        "errors": 876,
+        "errors": 873,
         "plainSupport": 1012,
-        "falseColors": 501,
-        "error": 0.08331748145330037,
-        "falseColorRate": 0.4950592885375494
+        "falseColors": 486,
+        "error": 0.08303214761270687,
+        "falseColorRate": 0.48023715415019763
       },
       "systemverilog": {
         "support": 3069,
-        "errors": 756,
+        "errors": 648,
         "plainSupport": 1086,
-        "falseColors": 451,
-        "error": 0.24633431085043989,
-        "falseColorRate": 0.4152854511970534
+        "falseColors": 306,
+        "error": 0.21114369501466276,
+        "falseColorRate": 0.281767955801105
       },
       "toml": {
         "support": 1551,
-        "errors": 79,
+        "errors": 75,
         "plainSupport": 172,
-        "falseColors": 43,
-        "error": 0.050934880722114766,
-        "falseColorRate": 0.25
+        "falseColors": 36,
+        "error": 0.048355899419729204,
+        "falseColorRate": 0.20930232558139536
       },
       "tsql": {
         "support": 109,
-        "errors": 75,
+        "errors": 43,
         "plainSupport": 14,
-        "falseColors": 13,
-        "error": 0.6880733944954128,
-        "falseColorRate": 0.9285714285714286
+        "falseColors": 9,
+        "error": 0.3944954128440367,
+        "falseColorRate": 0.6428571428571429
       },
       "typescript": {
         "support": 27188,
-        "errors": 1030,
+        "errors": 913,
         "plainSupport": 4457,
-        "falseColors": 143,
-        "error": 0.03788436074738855,
-        "falseColorRate": 0.03208436167825892
+        "falseColors": 162,
+        "error": 0.03358099161394733,
+        "falseColorRate": 0.036347318824321295
       },
       "vala": {
         "support": 1837,
-        "errors": 984,
+        "errors": 1003,
         "plainSupport": 924,
         "falseColors": 745,
-        "error": 0.5356559608056614,
+        "error": 0.5459989112683723,
         "falseColorRate": 0.8062770562770563
       },
       "vb": {
         "support": 3812,
-        "errors": 2556,
+        "errors": 2246,
         "plainSupport": 1104,
-        "falseColors": 453,
-        "error": 0.670514165792235,
-        "falseColorRate": 0.41032608695652173
+        "falseColors": 427,
+        "error": 0.5891920251836307,
+        "falseColorRate": 0.3867753623188406
       },
       "vim-script": {
         "support": 810,
-        "errors": 137,
+        "errors": 126,
         "plainSupport": 88,
-        "falseColors": 11,
-        "error": 0.16913580246913582,
-        "falseColorRate": 0.125
+        "falseColors": 34,
+        "error": 0.15555555555555556,
+        "falseColorRate": 0.38636363636363635
       },
       "vue": {
         "support": 8933,
-        "errors": 1117,
+        "errors": 1455,
         "plainSupport": 1682,
-        "falseColors": 240,
-        "error": 0.12504197917832754,
-        "falseColorRate": 0.1426872770511296
+        "falseColors": 243,
+        "error": 0.1628792119108922,
+        "falseColorRate": 0.14447086801426873
       },
       "webassembly": {
         "support": 745,
-        "errors": 72,
+        "errors": 55,
         "plainSupport": 32,
-        "falseColors": 15,
-        "error": 0.09664429530201342,
-        "falseColorRate": 0.46875
+        "falseColors": 2,
+        "error": 0.0738255033557047,
+        "falseColorRate": 0.0625
       },
       "wgsl": {
         "support": 558,
-        "errors": 39,
+        "errors": 40,
         "plainSupport": 114,
-        "falseColors": 24,
-        "error": 0.06989247311827956,
-        "falseColorRate": 0.21052631578947367
+        "falseColors": 21,
+        "error": 0.07168458781362007,
+        "falseColorRate": 0.18421052631578946
       },
       "xml": {
         "support": 742,
@@ -3558,27 +3564,27 @@
       },
       "xslt": {
         "support": 2170,
-        "errors": 140,
+        "errors": 180,
         "plainSupport": 343,
-        "falseColors": 94,
-        "error": 0.06451612903225806,
-        "falseColorRate": 0.27405247813411077
+        "falseColors": 115,
+        "error": 0.08294930875576037,
+        "falseColorRate": 0.33527696793002915
       },
       "yaml": {
         "support": 1022,
-        "errors": 579,
+        "errors": 74,
         "plainSupport": 0,
         "falseColors": 0,
-        "error": 0.5665362035225049,
+        "error": 0.07240704500978473,
         "falseColorRate": null
       },
       "zig": {
         "support": 3895,
-        "errors": 861,
+        "errors": 702,
         "plainSupport": 1452,
-        "falseColors": 526,
-        "error": 0.22105263157894736,
-        "falseColorRate": 0.3622589531680441
+        "falseColors": 404,
+        "error": 0.18023106546854942,
+        "falseColorRate": 0.27823691460055094
       }
     },
     "missingFamilies": [],
@@ -3945,40 +3951,40 @@
     },
     "languageGuards": "advisory",
     "classWeightPower": 0,
-    "agreementEpochs": 48,
+    "agreementEpochs": 24,
     "calibrationEpochs": 0,
     "selectionMetric": "accuracy",
     "model": "hierarchical-tree",
     "polishMode": true,
     "taxonomyVersion": 5,
-    "epochs": 48,
+    "epochs": 24,
     "fineTuneEpochs": 0,
     "headTuneEpochs": 0,
     "stagedFineTune": false,
     "treeContext": "hybrid",
     "localRadius": 2,
     "labelSource": "shiki-spans-v1",
-    "precision": "int6",
+    "precision": "int5",
     "hiddenSize": 32,
     "classifierSize": 176,
-    "weightBits": 6,
+    "weightBits": 5,
     "hashBuckets": 256,
     "batchTokens": 65536,
     "learningRate": 0.000001,
     "finalLearningRate": 2e-7,
     "fineTuneLearningRate": 0.00005,
     "fineTuneFinalLearningRate": 0.00001,
-    "agreementLearningRate": 0.0064,
+    "agreementLearningRate": 0.00331,
     "agreementFinalLearningRate": 0.00001,
     "calibrationLearningRate": 0.000001,
     "calibrationFinalLearningRate": 2e-7,
     "scanFineTuneLearningRate": 0.00001,
     "scanFineTuneFinalLearningRate": 0.000002,
     "gradientClip": 1,
-    "patience": 48,
+    "patience": 24,
     "minDelta": 0,
-    "seed": 1337,
-    "progressEvery": 1000,
+    "seed": 7,
+    "progressEvery": 10,
     "replayFraction": 0,
     "repeatHardReplay": false,
     "maxHardReplayRepeats": null,
@@ -3988,9 +3994,10 @@
     "focusedReplayFinalLearningRate": 0.0005,
     "boundaryLossMultiplier": 1.25,
     "mixedF1Tolerance": 0.005,
-    "qatEpochs": 48,
+    "qatEpochs": 24,
     "emaDecay": 0.99,
     "topLanguageLossShare": 0.5,
+    "agreementAuxiliaryLossWeight": 0,
     "emaStartEpoch": 1,
     "distillationWeight": 0,
     "distillationTemperature": 1,
@@ -4005,7 +4012,8 @@
     "excludedFamilies": [
       "lisp"
     ],
-    "initialIsBaseline": true,
+    "quantizationGroups": null,
+    "initialIsBaseline": false,
     "selectionGuard": {
       "topFamilies": {
         "javascript": 0.21395303846631972,
@@ -4038,36 +4046,36 @@
       "minEffectiveFiles": 3,
       "languageDropTolerance": 0.05,
       "baselineLanguageAccuracy": {
-        "tsx": 0.9826034793041392,
-        "javascript": 0.9791599091793708,
-        "python": 0.9712433278372411,
-        "typescript": 0.9618359112306658,
-        "shell": 0.9135676338373518,
-        "docker": 0.9283561326223047,
-        "java": 0.92980754885872,
-        "cpp": 0.9112281603288798,
-        "c": 0.9520185060816357,
-        "make": 0.9076966239595997,
-        "bat": 0.8178518043988896,
-        "php": 0.9190107114865453,
-        "csharp": 0.9113118279569893,
-        "cmake": 0.9572515296841408,
-        "kotlin": 0.9029150197628458,
-        "ruby": 0.8525506638714186,
-        "swift": 0.9158265170249191,
-        "go": 0.9518942101501072,
-        "rust": 0.9479220443985544,
-        "lua": 0.6987179487179487,
-        "hlsl": 0.8896730181133851,
-        "emacs-lisp": 0.5980975029726516,
-        "html": 0.9502586911137333,
-        "css": 0.9501649885777138,
-        "vue": 0.8515616254337848,
-        "svelte": 0.9686084142394822,
-        "astro": 0.960623958806603,
-        "sql": 0.6840458811261731,
-        "markdown": 0.8041254983532675,
-        "xml": 0.9322371699053313
+        "tsx": 0.9796040791841631,
+        "javascript": 0.9804573467401881,
+        "python": 0.9755470474806472,
+        "typescript": 0.9596923335574983,
+        "shell": 0.9162239476910503,
+        "docker": 0.930442847206121,
+        "java": 0.9371177084887364,
+        "cpp": 0.9364080164439876,
+        "c": 0.9637340496977838,
+        "make": 0.9272421210137474,
+        "bat": 0.8204142643604527,
+        "php": 0.9107376121222677,
+        "csharp": 0.9077849462365591,
+        "cmake": 0.9637836943939143,
+        "kotlin": 0.8994565217391304,
+        "ruby": 0.8408705201158031,
+        "swift": 0.9166825185466996,
+        "go": 0.9518227305218013,
+        "rust": 0.957860092927207,
+        "lua": 0.7212360289283366,
+        "hlsl": 0.9131968948482709,
+        "emacs-lisp": 0.6366570409376593,
+        "html": 0.9425433421076518,
+        "css": 0.9413655977663085,
+        "vue": 0.8749580208216725,
+        "svelte": 0.9624595469255663,
+        "astro": 0.9589580493714978,
+        "sql": 0.6775286757038581,
+        "markdown": 0.7793378401802739,
+        "xml": 0.9441953163926258
       }
     },
     "trainingLanguageMultipliers": {}

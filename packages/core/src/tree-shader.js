@@ -88,6 +88,7 @@ struct TreeBlock { part_start: u32, part_count: u32, block_stream: u32, local_in
 @group(0) @binding(13) var<storage, read> weights4: array<vec4<f32>>;
 var<workgroup> hybrid_work: array<vec4<f32>, ${BLOCK * hidden}>;
 var<workgroup> local_tree: array<f32, ${HEAP * hidden}>;
+var<workgroup> classifier_leaves: array<f32, ${CLASSIFIER_TOKENS * hidden}>;
 var<workgroup> classifier_auxiliary: array<f32, ${CLASSIFIER_TOKENS * auxiliary}>;
 var<workgroup> classifier_projected: array<f32, ${CLASSIFIER_TOKENS * classifier}>;
 var<workgroup> classifier_scores: array<f32, ${CLASSIFIER_TOKENS * outputs}>;
@@ -96,6 +97,17 @@ var<workgroup> neighbor_scan: array<u32, ${NEIGHBOR_LANES}>;
 fn flat_group(id: vec3<u32>) -> u32 { return id.x + id.y * 65535u; }
 fn flat_id(id: vec3<u32>) -> u32 { return id.x + id.y * 4194240u; }
 fn sigmoid(value: f32) -> f32 { return 1.0 / (1.0 + exp(-value)); }
+fn store_projected(at: u32, projected: vec4<f32>) {
+  classifier_projected[at] = projected.x;
+  classifier_projected[at + 1u] = projected.y;
+  classifier_projected[at + 2u] = projected.z;
+  classifier_projected[at + 3u] = projected.w;
+}
+fn styled_part(block: TreeBlock, part: u32) -> bool {
+  if (part >= block.part_count) { return false; }
+  let kind = features[(block.part_start + part) * 2u] & 3u;
+  return kind != 1u && kind != 2u;
+}
 fn raw_state(token: u32, start: u32, end: u32, h: u32) -> f32 {
   if (token < start || token >= end) { return 0.0; }
   let packed = features[token * 2u];
@@ -608,28 +620,28 @@ fn tree_down_classify(@builtin(workgroup_id) group: vec3<u32>, @builtin(local_in
     depth = select(0u, depth - 1u, depth > 0u);
   }
 
-  // Each thread reads a part's leaf and tree context once, not once per unit.
-  var inputs: array<f32, ${hidden * 2}>;
+  // The classifier reads each part's tree context from local_tree and its leaf
+  // state from classifier_leaves, both in workgroup memory, instead of copying
+  // them into an array per thread.
   let slot = local.x / ${CLASSIFIER_LANES}u;
   let lane = local.x % ${CLASSIFIER_LANES}u;
   for (var batch = 0u; batch < ${BLOCK / CLASSIFIER_TOKENS}u; batch++) {
     let part = batch * ${CLASSIFIER_TOKENS}u + slot;
     let token = block.part_start + part;
     let token_valid = part < block.part_count;
-    let kind = select(1u, features[token * 2u] & 3u, token_valid);
-    let styled = token_valid && kind != 1u && kind != 2u;
-    if (styled) {
-      for (var feature_channel = 0u; feature_channel < ${hidden}u; feature_channel++) {
-        inputs[feature_channel] = ${read(`leaf_states[token * ${hidden}u + feature_channel]`)};
-        inputs[${hidden}u + feature_channel] = ${quantize(`local_tree[(${BLOCK - 1}u + part) * ${hidden}u + feature_channel]`)};
-      }
+    let styled = styled_part(block, part);
+    for (var feature_channel = lane; styled && feature_channel < ${hidden}u; feature_channel += ${CLASSIFIER_LANES}u) {
+      classifier_leaves[slot * ${hidden}u + feature_channel] = ${read(`leaf_states[token * ${hidden}u + feature_channel]`)};
     }
+    workgroupBarrier();
+    let leaf = slot * ${hidden}u;
+    let context = (${BLOCK - 1}u + part) * ${hidden}u;
     for (var q = lane; styled && q < ${auxiliary / 4}u; q += ${CLASSIFIER_LANES}u) {
       var value = weights4[${offset("auxiliaryBias") / 4}u + q];
       let row = ${offset("auxiliaryOutput") / 4}u + q * ${hidden * 2}u;
       for (var feature_channel = 0u; feature_channel < ${hidden}u; feature_channel++) {
-        value += weights4[row + feature_channel] * inputs[feature_channel] +
-          weights4[row + ${hidden}u + feature_channel] * inputs[${hidden}u + feature_channel];
+        value += weights4[row + feature_channel] * classifier_leaves[leaf + feature_channel] +
+          weights4[row + ${hidden}u + feature_channel] * ${quantize("local_tree[context + feature_channel]")};
       }
       let at = slot * ${auxiliary}u + q * 4u;
       classifier_auxiliary[at] = sigmoid(value.x);
@@ -638,22 +650,32 @@ fn tree_down_classify(@builtin(workgroup_id) group: vec3<u32>, @builtin(local_in
       classifier_auxiliary[at + 3u] = sigmoid(value.w);
     }
     workgroupBarrier();
-    for (var q = lane; styled && q < ${classifier / 4}u; q += ${CLASSIFIER_LANES}u) {
-      var value = weights4[${offset("classifierBias") / 4}u + q];
+    // Each thread computes the same four units for two neighboring parts, so
+    // every weight load serves both. Each part keeps its arithmetic order.
+    let first_slot = local.x / ${CLASSIFIER_LANES * 2}u * 2u;
+    let first_part = batch * ${CLASSIFIER_TOKENS}u + first_slot;
+    let first_styled = styled_part(block, first_part);
+    let second_styled = styled_part(block, first_part + 1u);
+    for (var q = local.x % ${CLASSIFIER_LANES * 2}u; (first_styled || second_styled) && q < ${classifier / 4}u; q += ${CLASSIFIER_LANES * 2}u) {
+      var first = weights4[${offset("classifierBias") / 4}u + q];
+      var second = first;
       let row = ${offset("classifierInput") / 4}u + q * ${hidden * 2 + auxiliary}u;
       for (var feature_channel = 0u; feature_channel < ${hidden}u; feature_channel++) {
-        value += weights4[row + feature_channel] * inputs[feature_channel] +
-          weights4[row + ${hidden}u + feature_channel] * inputs[${hidden}u + feature_channel];
+        let leaf_weight = weights4[row + feature_channel];
+        let context_weight = weights4[row + ${hidden}u + feature_channel];
+        let first_leaf = first_slot * ${hidden}u + feature_channel;
+        let first_context = (${BLOCK - 1}u + first_part) * ${hidden}u + feature_channel;
+        first += leaf_weight * classifier_leaves[first_leaf] + context_weight * ${quantize("local_tree[first_context]")};
+        second += leaf_weight * classifier_leaves[first_leaf + ${hidden}u] +
+          context_weight * ${quantize(`local_tree[first_context + ${hidden}u]`)};
       }
       for (var a = 0u; a < ${auxiliary}u; a++) {
-        value += weights4[row + ${hidden * 2}u + a] * classifier_auxiliary[slot * ${auxiliary}u + a];
+        let weight = weights4[row + ${hidden * 2}u + a];
+        first += weight * classifier_auxiliary[first_slot * ${auxiliary}u + a];
+        second += weight * classifier_auxiliary[(first_slot + 1u) * ${auxiliary}u + a];
       }
-      let projected = tanh(value);
-      let at = slot * ${classifier}u + q * 4u;
-      classifier_projected[at] = projected.x;
-      classifier_projected[at + 1u] = projected.y;
-      classifier_projected[at + 2u] = projected.z;
-      classifier_projected[at + 3u] = projected.w;
+      if (first_styled) { store_projected(first_slot * ${classifier}u + q * 4u, tanh(first)); }
+      if (second_styled) { store_projected((first_slot + 1u) * ${classifier}u + q * 4u, tanh(second)); }
     }
     workgroupBarrier();
     for (var output = lane; styled && output < ${outputs}u; output += ${CLASSIFIER_LANES}u) {

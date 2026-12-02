@@ -81,7 +81,14 @@ for (const hidden of [32]) for (const f16 of [false, true]) {
     assert.match(shader, /var<workgroup> classifier_projected/);
     // The classifier heads read four output units per load from a vec4 view.
     assert.match(shader, /var<storage, read> weights4: array<vec4<f32>>/);
-    assert.match(shader, /var inputs: array<f32, 64>/);
+    // Classifier inputs stay in workgroup memory, not in a dynamically indexed
+    // private array, which Metal compiled about 45 ms slower.
+    assert.match(shader, new RegExp(`var<workgroup> classifier_leaves: array<f32, ${8 * hidden}>`));
+    assert.doesNotMatch(shader, /var inputs:/);
+    // tree_down_classify must fit WebGPU's guaranteed 16 KiB of workgroup memory.
+    const classifyBytes = [...shader.matchAll(/var<workgroup> (local_tree|classifier_\w+): array<f32, (\d+)>/g)]
+      .reduce((total, match) => total + Number(match[2]) * 4, 0);
+    assert.ok(classifyBytes <= 16_384, `tree_down_classify uses ${classifyBytes} bytes of workgroup memory`);
     for (const name of ["classifierInput", "classifierBias", "auxiliaryOutput", "auxiliaryBias"]) {
       assert.equal(runtimeTensorLayout(model).find((tensor) => tensor.name === name).offset % 4, 0, name);
     }
