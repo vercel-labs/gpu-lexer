@@ -98,6 +98,8 @@ In timestamps of the 10-copy input, the passes fell from 179 ms to 58 ms in tota
 
 Unlike the earlier changes, this one is not exact, because it sums in another order and stores different intermediate values in 16 bits. Over 7,084 source files (217 million characters), 0.0053% of characters get another class than before; the previous runtime differed from itself in 0.0032% between FP16 and FP32. Against the JS reference, on 371,634 styled parts, the new runtime differs in 31, and the previous one in 22 with FP16 and 3 with FP32.
 
+The rewrite also removes a data race. The previous classify pass overwrote tree nodes while partner channels could still read them, which only works when a workgroup's lanes run in lockstep. On SwiftShader, 0.45% of 2.4 million characters got another class than on the Apple GPU; fixing only the race left 0.003%, and the new runtime differs in 0.0004%.
+
 Warm times are medians over 30 fresh workers per build of each worker's median call after two warm-ups, alternating builds, in headless Chrome 158 on an Apple M4 Pro. First calls were 7% to 48% shorter.
 
 The runtime returns spans to JavaScript, so it necessarily pays one readback synchronization. It does not render text on the GPU. For tiny snippets, a CPU lexer can be faster because dispatch overhead dominates.
