@@ -17,7 +17,7 @@ The CPU makes one mechanical pass over the source, splitting it into word runs, 
 
 The GPU embeds those sparse features into 32 learned channels. A five-part neighborhood and exact bidirectional affine scans add ordered local context. A shared-weight binary tree then combines 32-part blocks bottom-up, merges block roots across the whole source, and propagates context back down. A small classifier assigns one of nine visual classes to every original part in parallel; adjacent equal classes become the returned spans.
 
-The promoted runtime is format 9 (`local-affine-tree`), with 50,681 reachable browser weights encoded at five bits each. The current minified package is 24.63 KiB (25,218 bytes) with Brotli compression.
+The promoted runtime is format 9 (`local-affine-tree`), with 50,681 reachable browser weights encoded at five bits each. The current minified package is 24.44 KiB (25,030 bytes) with Brotli compression.
 
 ## Accuracy
 

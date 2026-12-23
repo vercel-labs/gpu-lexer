@@ -2,7 +2,7 @@
 
 ## Model
 
-The package embeds checkpoint `20261202T142052.236Z`, a format-9 hierarchical tree classifier with 32 hidden channels and a 176-unit classifier. It has 50,969 training parameters; the browser projection retains 50,681 reachable int5 weights (31,676 packed bytes). The full minified JavaScript package, including shader and weights, is 24.63 KiB (25,218 bytes) with Brotli compression.
+The package embeds checkpoint `20261202T142052.236Z`, a format-9 hierarchical tree classifier with 32 hidden channels and a 176-unit classifier. It has 50,969 training parameters; the browser projection retains 50,681 reachable int5 weights (31,676 packed bytes). The full minified JavaScript package, including shader and weights, is 24.44 KiB (25,030 bytes) with Brotli compression.
 
 The model receives no language ID. It predicts one of nine visual labels for each mechanically split source part: plain, comment, string, number, keyword, type, function, constant, or operator. It also learns auxiliary lexical states used internally by the classifier.
 

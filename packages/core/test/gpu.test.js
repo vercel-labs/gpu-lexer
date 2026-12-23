@@ -7,7 +7,7 @@ import { createInspectableRuntime as createRuntime } from "../src/inspect.js";
 import { preparePromotedWeights } from "../src/weights.js";
 import { runtimeTensorLayout } from "../src/model-layout.js";
 import { promotedModel } from "../src/model.generated.js";
-import { HIDDEN_SIZE, WEIGHT_RANGES, WEIGHTS } from "../src/model.runtime.generated.js";
+import { HIDDEN_SIZE, MATRIX_WEIGHTS, WEIGHT_RANGES, WEIGHTS } from "../src/model.runtime.generated.js";
 import { runtimeTreeFeatureLayout, treeFeatureLayout } from "../src/tree-features.js";
 
 test("the runtime fails clearly when WebGPU is unavailable", async () => {
@@ -62,48 +62,52 @@ test("mapped readback views are limited without copying capacity", () => {
 });
 
 test("the promoted positional weights expand to finite runtime values", () => {
-  const weights = preparePromotedWeights();
+  const [matrices, vectors] = preparePromotedWeights();
   const tensors = runtimeTensorLayout(promotedModel);
   assert.equal(HIDDEN_SIZE, TREE_HIDDEN_SIZE);
-  assert.equal(weights.length, 50_681);
-  assert.equal(weights.every(Number.isFinite), true);
+  assert.equal(tensors.reduce((total, { length }) => total + length, 0), 50_681);
+  assert.equal(matrices.length, MATRIX_WEIGHTS);
+  assert.equal(vectors.every(Number.isFinite), true);
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-  const expected = new Float32Array(weights.length);
+  const expectedMatrices = new Float32Array(matrices.length);
+  const expectedVectors = new Float32Array(vectors.length);
   for (const tensor of tensors) {
     const values = [];
     for (let range = 0; range < tensor.sourceRanges.length; range += 2) {
       for (let index = tensor.sourceRanges[range]; index < tensor.sourceRanges[range + 1]; index++) {
         const encoded = alphabet.indexOf(promotedModel.weights[index]);
         const value = encoded & 1 ? -(encoded + 1) / 2 : encoded / 2;
-        values.push(value * tensor.scale);
+        // Matrices stay whole numbers; the shader scales their products.
+        values.push(tensor.matrix ? value : value * tensor.scale);
       }
     }
-    // Matrices read across output units are stored column-major, and the
-    // classifier heads' matrices as four output units side by side.
-    const [rows, columns] = tensor.quads ?? tensor.transpose ?? [values.length, 1];
+    // Matrices are stored as four output units side by side.
+    const [rows, columns] = tensor.quads ?? [values.length, 1];
     for (let row = 0; row < rows; row++) {
       for (let column = 0; column < columns; column++) {
-        const at = tensor.quads ? ((row >> 2) * columns + column) * 4 + (row & 3) : column * rows + row;
-        expected[tensor.offset + at] = values[row * columns + column];
+        const at = tensor.quads ? ((row >> 2) * columns + column) * 4 + (row & 3) : row;
+        (tensor.matrix ? expectedMatrices : expectedVectors)[tensor.offset + at] = values[row * columns + column];
       }
     }
   }
-  // Runtime order is tuned for compression, so only the set of matrices is fixed.
-  assert.deepEqual(tensors.filter(({ transpose }) => transpose).map(({ name }) => name).sort(),
-    ["output", "stateGate", "stateInput", "stateMix"]);
   assert.deepEqual(tensors.filter(({ quads }) => quads).map(({ name }) => name).sort(),
-    ["auxiliaryOutput", "classifierInput"]);
-  // The classifier matrix must end below vec4 index 4096 (float 16,384) of the
-  // weight buffer: past it, Apple GPUs run the classifier about 40% slower.
-  const classifierInput = tensors.find(({ name }) => name === "classifierInput");
-  assert.ok(classifierInput.offset + classifierInput.length <= 16_384);
-  // Every tensor but the nine output biases starts on a vec4 boundary.
-  assert.deepEqual(tensors.filter(({ offset }) => offset % 4).map(({ name }) => name), []);
-  assert.equal(tensors.at(-1).name, "outputBias");
-  assert.deepEqual(weights, expected);
+    ["auxiliaryOutput", "classifierInput", "output", "stateGate", "stateInput", "stateMix"]);
+  // The classifier matrix must lead the buffer: behind the others, Apple GPUs run it slower.
+  assert.equal(tensors[0].name, "classifierInput");
+  // Matrices start on a 4 by 4 tile, and vectors on a vec4.
+  assert.deepEqual(tensors.filter(({ matrix, offset }) => offset % (matrix ? 16 : 4)).map(({ name }) => name), []);
+  assert.deepEqual(Float32Array.from(matrices, halfToFloat), expectedMatrices);
+  assert.deepEqual(vectors, expectedVectors);
   assert.equal(tensors.some(({ name }) => name === "neighborScale"), false);
-  assert.ok(tensors.some((tensor, index) => WEIGHT_RANGES[index * 2 + 1] !== tensor.scale));
+  const scales = tensors.filter(({ matrix }) => !matrix).map(({ scale }) => scale);
+  assert.ok(scales.some((scale, index) => WEIGHT_RANGES[index * 2 + 1] !== scale));
 });
+
+function halfToFloat(half) {
+  const sign = half >> 15 ? -1 : 1;
+  const exponent = half >> 10 & 31;
+  return exponent ? sign * 2 ** (exponent - 15) * (1 + (half & 1023) / 1024) : sign * (half & 1023) * 2 ** -24;
+}
 
 test("compact pair embeddings preserve every reachable trained row", () => {
   const source = promotedModel.quantization.tensors.find(({ name }) => name === "featureEmbedding");

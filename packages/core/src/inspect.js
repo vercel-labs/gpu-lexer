@@ -20,7 +20,6 @@ export function createInspectableRuntime(options = {}) {
     buffers: runtime.b,
     scanParams: runtime.p,
     get device() { return runtime.d; },
-    get useF16() { return runtime.f; },
     get pipelines() { return runtime.c; },
     get treeBindGroups() { return runtime.q; },
     set treeBindGroups(value) { runtime.q = value; },

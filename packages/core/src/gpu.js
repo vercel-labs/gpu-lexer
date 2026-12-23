@@ -1,4 +1,4 @@
-import { createPromotedShader, TREE_ENTRY_POINTS } from "./shader.min.generated.js";
+import { TREE_ENTRY_POINTS, TREE_SHADER } from "./shader.min.generated.js";
 import { prepareTreeSource, releaseTreePrepared } from "./prepare-tree.js";
 import { spansFromRanges } from "./spans.js";
 import { TREE_FEATURE_STRIDE, TREE_HIDDEN_SIZE as HIDDEN_SIZE } from "./constants.js";
@@ -10,7 +10,7 @@ const UNIFORM = 64;
 const STORAGE = 128;
 const TREE_BLOCK_SIZE = 32;
 const MAX_BATCH_TOKENS = 16_384;
-export const PIPELINE_TREE_GLOBAL = 5;
+const NO_PART = 0xffff_ffff;
 
 export const BUFFER_FEATURES = 0;
 export const BUFFER_LABELS = 1;
@@ -21,11 +21,12 @@ export const BUFFER_BLOCKS = 5;
 export const BUFFER_LEAF_STATES = 6;
 export const BUFFER_TREE_UP = 7;
 export const BUFFER_SCRATCH = 8;
-export const BUFFER_HYBRID_NEIGHBORS = 9;
+export const BUFFER_CONTEXTS = 9;
 // Readback chunks after the first use slots 10, 18, ... 58.
 const BUFFER_READBACK_STRIDE = 8;
 const CHUNK_MIN_BLOCKS = 4096;
-const BUFFER_WEIGHTS = -1;
+const BUFFER_MATRICES = -1;
+const BUFFER_VECTORS = -2;
 const BUFFER_OBJECT = 0;
 const BUFFER_SIZE = 1;
 const BUFFER_BINDING_SIZE = 2;
@@ -35,7 +36,11 @@ const LAYOUT_STREAMS = 2;
 const LAYOUT_BLOCKS = 3;
 const LAYOUT_COUNT = 4;
 const LAYOUT_TREE_NODES = 5;
-const LAYOUT_SOURCE = 6;
+// Words for each stream and block, as declared in the shader.
+const STREAM_STRIDE = 6;
+const BLOCK_STRIDE = 7;
+// The first six stages, and the two that classify a chunk of blocks.
+const CLASSIFY_STAGES = 6;
 
 // This module must not import the weights: the entry point imports them after
 // it, which puts the weight string at the end of the bundle. Brotli then codes
@@ -45,13 +50,13 @@ export function createRuntime(
   prepareWeights,
   gpu = globalThis.navigator?.gpu,
   device,
-  shader,
+  shader = TREE_SHADER,
   runOverride,
 ) {
-  let useF16 = false;
   let initializing;
   let pipelines;
-  let weightBuffer;
+  let matrixBuffer;
+  let vectorBuffer;
   let treeBindGroups;
   let treeLayout;
   const buffers = [];
@@ -72,32 +77,25 @@ export function createRuntime(
         if (!gpu) throw new Error("WebGPU unavailable");
         const adapter = await gpu.requestAdapter();
         if (!adapter) throw new Error("WebGPU unavailable");
-        useF16 = adapter.features.has("shader-f16");
         const requiredLimits = {};
         for (const name of ["maxBufferSize", "maxStorageBufferBindingSize"]) {
           requiredLimits[name] = adapter.limits[name];
         }
-        device = await adapter.requestDevice({
-          requiredFeatures: useF16 ? ["shader-f16"] : [],
-          requiredLimits,
-        });
-      } else {
-        useF16 = device.features.has("shader-f16");
+        device = await adapter.requestDevice({ requiredLimits });
       }
 
-      if (shader === undefined) shader = createPromotedShader(useF16);
       const module = device.createShaderModule({ code: shader });
       const create = (entryPoint) => device.createComputePipelineAsync({
         layout: "auto", compute: { module, entryPoint },
       });
-      pipelines = await Promise.all(Array.from(TREE_ENTRY_POINTS, create));
-
-      const expanded = prepareWeights();
-      weightBuffer = device.createBuffer({
-        size: expanded.byteLength,
-        usage: STORAGE | COPY_DST,
+      const compiling = Promise.all(Array.from(TREE_ENTRY_POINTS, create));
+      // Expanding the weights overlaps the compiler.
+      [matrixBuffer, vectorBuffer] = prepareWeights().map((weights) => {
+        const buffer = device.createBuffer({ size: weights.byteLength, usage: STORAGE | COPY_DST });
+        device.queue.writeBuffer(buffer, 0, weights);
+        return buffer;
       });
-      device.queue.writeBuffer(weightBuffer, 0, expanded);
+      pipelines = await compiling;
     })();
 
     try {
@@ -119,25 +117,23 @@ export function createRuntime(
     const featureBuffer = ensureBuffer(BUFFER_FEATURES, features.byteLength, STORAGE | COPY_DST);
     const labelBuffer = ensureBuffer(BUFFER_LABELS, labelBytes, STORAGE | COPY_SRC | COPY_DST);
     const paramsBuffer = ensureBuffer(BUFFER_PARAMS, 16, UNIFORM | COPY_DST);
-    const layout = treeLayout = createTreeLayout(streams, treeLayout);
+    const layout = treeLayout = createTreeLayout(features, streams, treeLayout);
     const metadata = layout[LAYOUT_STREAMS];
     const blocks = layout[LAYOUT_BLOCKS];
     const blockCount = layout[LAYOUT_COUNT];
     const treeNodes = layout[LAYOUT_TREE_NODES];
     const streamBuffer = ensureBuffer(BUFFER_STREAMS, metadata.byteLength, STORAGE | COPY_DST);
     const blockBuffer = ensureBuffer(BUFFER_BLOCKS, blocks.byteLength, STORAGE | COPY_DST);
-    const valueBytes = useF16 ? 2 : 4;
-    const stateBytes = tokenCount * HIDDEN_SIZE * valueBytes;
-    const treeBytes = treeNodes * HIDDEN_SIZE * valueBytes;
-    ensureBuffer(BUFFER_LEAF_STATES, stateBytes, STORAGE);
-    ensureBuffer(BUFFER_TREE_UP, treeBytes, STORAGE);
+    ensureBuffer(BUFFER_LEAF_STATES, tokenCount * HIDDEN_SIZE * 2, STORAGE);
+    ensureBuffer(BUFFER_TREE_UP, treeNodes * HIDDEN_SIZE * 2, STORAGE);
     ensureBuffer(BUFFER_SCRATCH,
       Math.max(blockCount * HIDDEN_SIZE * 16, treeNodes * HIDDEN_SIZE * 4), STORAGE);
-    ensureBuffer(BUFFER_HYBRID_NEIGHBORS, blockCount * 8, STORAGE);
     // A large batch classifies its blocks in up to eight chunks, each with its
     // own readback, so the spans of one chunk are rebuilt while the GPU
     // classifies the next.
     const chunkBlocks = Math.max(CHUNK_MIN_BLOCKS, (blockCount + 7) >> 3);
+    // Tree contexts are only kept for the chunk being classified.
+    ensureBuffer(BUFFER_CONTEXTS, Math.min(tokenCount, chunkBlocks * TREE_BLOCK_SIZE) * HIDDEN_SIZE * 2, STORAGE);
     const chunks = [];
     try {
       device.queue.writeBuffer(featureBuffer, 0, features);
@@ -154,25 +150,25 @@ export function createRuntime(
       for (let first = 0; first < blockCount; first += chunkBlocks) {
         const end = Math.min(blockCount, first + chunkBlocks);
         // The chunk covers parts [from, to) and reads back the label words they touch.
-        const from = blocks[first * 4];
-        const to = end < blockCount ? blocks[end * 4] : tokenCount;
+        const from = blocks[first * BLOCK_STRIDE];
+        const to = end < blockCount ? blocks[end * BLOCK_STRIDE] : tokenCount;
         const word = from & ~3;
         const bytes = ((to + 3) & ~3) - word;
         const readBuffer = ensureBuffer(BUFFER_READBACK + chunks.length * BUFFER_READBACK_STRIDE, bytes,
           MAP_READ | COPY_DST);
         // The first submission also runs every earlier pass, which needs the
         // whole block count; later chunks stop at their own end.
-        scanParams.set([streams.length / 2, first, first ? end : blockCount, treeNodes]);
+        scanParams.set([streams.length / 2, first, first ? end : blockCount, from]);
         device.queue.writeBuffer(paramsBuffer, 0, scanParams);
         const encoder = device.createCommandEncoder();
         // The previous chunk has already copied out its share of a boundary word.
         encoder.clearBuffer(labelBuffer, word, bytes);
         pass = encoder.beginComputePass();
         if (!first) {
-          [(blockCount + 63) >> 6, streams.length >> 1, blockCount, streams.length * 2, blockCount,
-            streams.length / 2].forEach((count, index) => encode(index, count));
+          stageWorkgroups(blockCount, streams.length / 2).forEach((count, index) => encode(index, count));
         }
-        encode(6, end - first);
+        encode(CLASSIFY_STAGES, end - first);
+        encode(CLASSIFY_STAGES + 1, end - first);
         pass.end();
         encoder.copyBufferToBuffer(labelBuffer, word, readBuffer, 0, bytes);
         device.queue.submit([encoder.finish()]);
@@ -214,26 +210,27 @@ export function createRuntime(
   }
 
   function createTreeBindGroups() {
-    const resource = (slot) => slot === BUFFER_WEIGHTS
-      ? { buffer: weightBuffer, size: weightBuffer.size }
+    const resource = (slot) => slot < 0
+      ? { buffer: slot === BUFFER_MATRICES ? matrixBuffer : vectorBuffer }
       : { buffer: buffers[slot][BUFFER_OBJECT], size: buffers[slot][BUFFER_BINDING_SIZE] };
     const bind = (pipeline, entries) => device.createBindGroup({
       layout: pipeline.getBindGroupLayout(0),
-      entries: entries.map(([binding, slot]) => ({ binding, resource: resource(slot) })),
+      entries: entries.map((binding) => ({ binding, resource: resource(slots[binding]) })),
     });
+    // Slots in the order of the shader's binding numbers.
+    const slots = [
+      BUFFER_FEATURES, BUFFER_LABELS, BUFFER_PARAMS, BUFFER_STREAMS, BUFFER_BLOCKS, BUFFER_MATRICES,
+      BUFFER_VECTORS, BUFFER_LEAF_STATES, BUFFER_TREE_UP, BUFFER_SCRATCH, BUFFER_CONTEXTS,
+    ];
     const entries = [
-      [[0, BUFFER_FEATURES], [2, BUFFER_PARAMS], [9, BUFFER_BLOCKS], [12, BUFFER_HYBRID_NEIGHBORS]],
-      [[2, BUFFER_PARAMS], [3, BUFFER_STREAMS], [12, BUFFER_HYBRID_NEIGHBORS]],
-      [[0, BUFFER_FEATURES], [2, BUFFER_PARAMS], [3, BUFFER_STREAMS], [4, BUFFER_WEIGHTS],
-        [9, BUFFER_BLOCKS], [11, BUFFER_SCRATCH], [12, BUFFER_HYBRID_NEIGHBORS]],
-      [[2, BUFFER_PARAMS], [3, BUFFER_STREAMS], [11, BUFFER_SCRATCH]],
-      [[0, BUFFER_FEATURES], [2, BUFFER_PARAMS], [3, BUFFER_STREAMS], [4, BUFFER_WEIGHTS],
-        [5, BUFFER_LEAF_STATES], [6, BUFFER_TREE_UP], [9, BUFFER_BLOCKS],
-        [11, BUFFER_SCRATCH], [12, BUFFER_HYBRID_NEIGHBORS]],
-      [[2, BUFFER_PARAMS], [3, BUFFER_STREAMS], [4, BUFFER_WEIGHTS],
-        [6, BUFFER_TREE_UP], [11, BUFFER_SCRATCH]],
-      [[0, BUFFER_FEATURES], [1, BUFFER_LABELS], [2, BUFFER_PARAMS], [4, BUFFER_WEIGHTS], [13, BUFFER_WEIGHTS],
-        [3, BUFFER_STREAMS], [5, BUFFER_LEAF_STATES], [9, BUFFER_BLOCKS], [11, BUFFER_SCRATCH]],
+      [0, 2, 3, 4, 5, 6, 7],
+      [2, 4, 5, 6, 7, 9],
+      [2, 3, 9],
+      [2, 4, 5, 6, 7, 9],
+      [2, 3, 4, 6, 7, 8],
+      [2, 3, 6, 8, 9],
+      [2, 3, 4, 6, 7, 9, 10],
+      [1, 2, 4, 5, 6, 7, 10],
     ];
     return entries.map((entry, index) => bind(pipelines[index], entry));
   }
@@ -320,7 +317,6 @@ export function createRuntime(
     h: parse, i: initialize, r: run, e: ensureBuffer,
     g: createTreeBindGroups, b: buffers, p: scanParams,
     get d() { return device; },
-    get f() { return useF16; },
     get c() { return pipelines; },
     get q() { return treeBindGroups; },
     set q(value) { treeBindGroups = value; },
@@ -329,14 +325,12 @@ export function createRuntime(
   };
 }
 
-export function createTreeLayout(streams, reuse) {
-  if (reuse?.[LAYOUT_SOURCE]?.length === streams.length) {
-    let unchanged = true;
-    for (let index = 0; index < streams.length; index++) {
-      if (reuse[LAYOUT_SOURCE][index] !== streams[index]) { unchanged = false; break; }
-    }
-    if (unchanged) return reuse;
-  }
+/** Workgroups for each stage before the classifier's. */
+export function stageWorkgroups(blockCount, streamCount) {
+  return [blockCount, blockCount, streamCount * 2, blockCount, blockCount, streamCount];
+}
+
+export function createTreeLayout(features, streams, reuse) {
   const streamCount = streams.length / 2;
   let blockCount = 0;
   let treeNodes = 0;
@@ -346,10 +340,10 @@ export function createTreeLayout(streams, reuse) {
     blockCount += blocks;
     treeNodes += power * 2 - 1;
   }
-  const streamStorage = growArray(reuse?.[LAYOUT_STREAM_STORAGE], streamCount * 6);
-  const blockStorage = growArray(reuse?.[LAYOUT_BLOCK_STORAGE], blockCount * 4);
-  const metadata = streamStorage.subarray(0, streamCount * 6);
-  const blocks = blockStorage.subarray(0, blockCount * 4);
+  const streamStorage = growArray(reuse?.[LAYOUT_STREAM_STORAGE], streamCount * STREAM_STRIDE);
+  const blockStorage = growArray(reuse?.[LAYOUT_BLOCK_STORAGE], blockCount * BLOCK_STRIDE);
+  const metadata = streamStorage.subarray(0, streamCount * STREAM_STRIDE);
+  const blocks = blockStorage.subarray(0, blockCount * BLOCK_STRIDE);
   let block = 0;
   let treeOffset = 0;
   for (let stream = 0; stream < streamCount; stream++) {
@@ -357,15 +351,38 @@ export function createTreeLayout(streams, reuse) {
     const tokens = streams[stream * 2 + 1];
     const count = (tokens + TREE_BLOCK_SIZE - 1) >> 5;
     const power = nextPowerOfTwo(count);
-    metadata.set([start, tokens, block, count, treeOffset, power], stream * 6);
-    for (let offset = 0; offset < tokens; offset += TREE_BLOCK_SIZE) {
-      blocks.set([start + offset, Math.min(TREE_BLOCK_SIZE, tokens - offset), stream, offset >> 5], block * 4);
-      block += 1;
+    metadata.set([start, tokens, block, count, treeOffset, power], stream * STREAM_STRIDE);
+    let nearest = NO_PART;
+    for (let index = 0; index < count; index++) {
+      const from = start + index * TREE_BLOCK_SIZE;
+      const parts = Math.min(TREE_BLOCK_SIZE, start + tokens - from);
+      // One bit for each part that is a word or a symbol, whose kinds are 0 and 3.
+      let styled = 0;
+      for (let part = 0; part < parts; part++) {
+        const kind = features[(from + part) * TREE_FEATURE_STRIDE];
+        styled |= (~(kind ^ kind >> 1) & 1) << part;
+      }
+      const base = (block + index) * BLOCK_STRIDE;
+      blocks[base] = from;
+      blocks[base + 1] = parts;
+      blocks[base + 2] = stream;
+      blocks[base + 3] = index;
+      blocks[base + 4] = styled;
+      blocks[base + 5] = nearest;
+      if (styled) nearest = from + 31 - Math.clz32(styled);
     }
+    nearest = NO_PART;
+    for (let index = count - 1; index >= 0; index--) {
+      const base = (block + index) * BLOCK_STRIDE;
+      const styled = blocks[base + 4];
+      blocks[base + 6] = nearest;
+      if (styled) nearest = blocks[base] + 31 - Math.clz32(styled & -styled);
+    }
+    block += count;
     treeOffset += power * 2 - 1;
   }
-  // Compact internal tuple: backing stores, active metadata, counts and cache key.
-  return [streamStorage, blockStorage, metadata, blocks, blockCount, treeNodes, streams.slice()];
+  // Compact internal tuple: backing stores, active metadata and counts.
+  return [streamStorage, blockStorage, metadata, blocks, blockCount, treeNodes];
 }
 
 function growArray(current, minimum) {
