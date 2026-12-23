@@ -1,7 +1,7 @@
 import {
-  BUFFER_BLOCKS, BUFFER_FEATURES, BUFFER_HYBRID_NEIGHBORS, BUFFER_LABELS,
+  BUFFER_BLOCKS, BUFFER_CONTEXTS, BUFFER_FEATURES, BUFFER_LABELS,
   BUFFER_LEAF_STATES, BUFFER_PARAMS, BUFFER_READBACK, BUFFER_STREAMS,
-  BUFFER_SCRATCH, BUFFER_TREE_UP, PIPELINE_TREE_GLOBAL, createTreeLayout,
+  BUFFER_SCRATCH, BUFFER_TREE_UP, createTreeLayout, stageWorkgroups,
 } from "../../core/src/gpu.js";
 import { createInspectableRuntime as createRuntime } from "../../core/src/inspect.js";
 import { HIDDEN_SIZE } from "../../core/src/model.runtime.generated.js";
@@ -17,8 +17,8 @@ const UNIFORM = 64;
 const STORAGE = 128;
 const QUERY_RESOLVE = 512;
 const TREE_PASS_NAMES = [
-  "hybrid_neighbor_blocks", "hybrid_neighbor_prefixes", "hybrid_scan_blocks",
-  "hybrid_scan_prefixes", "hybrid_mix_tree_up", "tree_global", "tree_down_classify",
+  "local_states", "scan_blocks", "scan_prefixes", "mix_states",
+  "tree_up", "tree_global", "tree_down", "classify",
 ];
 
 /** Benchmark-only phase profiler. Nothing in this module is bundled by core. */
@@ -90,18 +90,15 @@ async function runProfiledTree(runner, features, streams, profileGpuPasses) {
   const labelBuffer = runner.ensureBuffer(BUFFER_LABELS, labelBytes, STORAGE | COPY_SRC | COPY_DST);
   const readBuffer = runner.ensureBuffer(BUFFER_READBACK, labelBytes, MAP_READ | COPY_DST);
   const paramsBuffer = runner.ensureBuffer(BUFFER_PARAMS, 16, UNIFORM | COPY_DST);
-  const layout = runner.treeLayout = createTreeLayout(streams, runner.treeLayout);
+  const layout = runner.treeLayout = createTreeLayout(features, streams, runner.treeLayout);
   const [, , metadata, blocks, blockCount, treeNodes] = layout;
   const streamBuffer = runner.ensureBuffer(BUFFER_STREAMS, metadata.byteLength, STORAGE | COPY_DST);
   const blockBuffer = runner.ensureBuffer(BUFFER_BLOCKS, blocks.byteLength, STORAGE | COPY_DST);
-  const valueBytes = runner.useF16 ? 2 : 4;
-  const stateBytes = tokenCount * HIDDEN_SIZE * valueBytes;
-  const treeBytes = treeNodes * HIDDEN_SIZE * valueBytes;
-  runner.ensureBuffer(BUFFER_LEAF_STATES, stateBytes, STORAGE);
-  runner.ensureBuffer(BUFFER_TREE_UP, treeBytes, STORAGE);
+  runner.ensureBuffer(BUFFER_LEAF_STATES, tokenCount * HIDDEN_SIZE * 2, STORAGE);
+  runner.ensureBuffer(BUFFER_TREE_UP, treeNodes * HIDDEN_SIZE * 2, STORAGE);
+  runner.ensureBuffer(BUFFER_CONTEXTS, tokenCount * HIDDEN_SIZE * 2, STORAGE);
   runner.ensureBuffer(BUFFER_SCRATCH,
     Math.max(blockCount * HIDDEN_SIZE * 16, treeNodes * HIDDEN_SIZE * 4), STORAGE);
-  runner.ensureBuffer(BUFFER_HYBRID_NEIGHBORS, blockCount * 8, STORAGE);
   const timestampCount = TREE_PASS_NAMES.length * 2;
   const timestampsEnabled = profileGpuPasses && device.features?.has?.("timestamp-query");
   const timestampSet = timestampsEnabled
@@ -119,7 +116,7 @@ async function runProfiledTree(runner, features, streams, profileGpuPasses) {
   device.queue.writeBuffer(featureBuffer, 0, features);
   device.queue.writeBuffer(streamBuffer, 0, metadata);
   device.queue.writeBuffer(blockBuffer, 0, blocks);
-  runner.scanParams.set([streams.length / 2, 0, blockCount, treeNodes]);
+  runner.scanParams.set([streams.length / 2, 0, blockCount, 0]);
   device.queue.writeBuffer(paramsBuffer, 0, runner.scanParams);
   const uploadMs = performance.now() - started;
 
@@ -127,13 +124,8 @@ async function runProfiledTree(runner, features, streams, profileGpuPasses) {
   const encoder = device.createCommandEncoder();
   encoder.clearBuffer(labelBuffer, 0, labelBytes);
   const groups = runner.treeBindGroups ??= runner.createTreeBindGroups();
-  const counts = [Math.ceil(blockCount / 64), streams.length / 2,
-    blockCount, streams.length * 2, blockCount];
-  const dispatches = counts.map((count, index) => [runner.pipelines[index], groups[index], count]);
-  dispatches.push(
-    [runner.pipelines[PIPELINE_TREE_GLOBAL], groups[PIPELINE_TREE_GLOBAL], streams.length / 2],
-    [runner.pipelines[6], groups[6], blockCount],
-  );
+  const dispatches = [...stageWorkgroups(blockCount, streams.length / 2), blockCount, blockCount]
+    .map((count, index) => [runner.pipelines[index], groups[index], count]);
   if (timestampSet) {
     dispatches.forEach(([pipeline, group, count], index) =>
       encode(encoder, pipeline, group, count, timestampSet, index));

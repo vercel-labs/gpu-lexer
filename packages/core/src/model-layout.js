@@ -4,22 +4,22 @@ import {
 
 // Runtime order is independent from the training checkpoint schema.
 //
-// The classifier heads come first. The classifier matrix is the hottest loop
-// of the runtime, and on Apple GPUs it runs about 40% slower when any of its
-// vec4 indices reaches 4096 (byte offset 65,536): shifting the buffer in
-// memory changes nothing, so the difference is in the code Metal generates
-// for small index ranges. outputBias, the only tensor whose length is not a
-// multiple of four, comes last so that every other tensor starts on a vec4
-// boundary. The rest of the order has no measured effect on speed and was
-// selected against the promoted model's Brotli-11 size, as built and as
-// re-bundled by the benchmark's size script.
-const RUNTIME_TENSOR_ORDER = [
-  "auxiliaryOutput", "auxiliaryBias", "classifierInput", "classifierBias", "stateGate",
-  "output", "downSkip", "localOffsetScale", "downOwnSelf", "mergeOwnLeft",
-  "mergeOwnRight", "downRightBias", "mergeCrossRight", "mergeBias", "downOwnSibling",
-  "downCrossParent", "downCrossSelf", "downOwnParent", "localNonspaceScale", "leafBias",
-  "downLeftBias", "mergeCrossLeft", "stateInputBias", "downCrossSibling", "stateMix",
-  "stateMixBias", "featureEmbedding", "stateInput", "stateGateBias", "outputBias",
+// Matrices come first, as half-float integers that the shader reads in 4 by 4
+// tiles. The rest are float vectors in a buffer of their own.
+//
+// The classifier matrix is the hottest loop of the runtime, so it leads: on an
+// Apple M4 Pro, whole calls took about 20% longer with it at the end of the
+// buffer. The rest of the order has no measured effect on speed and was
+// selected against the promoted model's Brotli-11 size.
+const RUNTIME_MATRICES = [
+  "classifierInput", "stateInput", "output", "stateGate", "stateMix", "auxiliaryOutput", "featureEmbedding",
+];
+const RUNTIME_VECTORS = [
+  "localOffsetScale", "stateInputBias", "stateMixBias", "mergeOwnRight", "stateGateBias",
+  "localNonspaceScale", "auxiliaryBias", "leafBias", "classifierBias", "mergeOwnLeft",
+  "mergeCrossRight", "downCrossSibling", "downOwnSibling", "downSkip", "mergeBias",
+  "downRightBias", "outputBias", "downOwnParent", "downOwnSelf", "mergeCrossLeft",
+  "downCrossParent", "downCrossSelf", "downLeftBias",
 ];
 
 export function isHybridTree(model) {
@@ -54,7 +54,7 @@ export function runtimeTensorLayout(model) {
   validateHybridTensors(model);
   const sourceTensors = model.quantization.tensors;
   const tensors = new Map(sourceTensors.map((tensor) => [tensor.name, tensor]));
-  const expected = new Set([...RUNTIME_TENSOR_ORDER, "neighborScale"]);
+  const expected = new Set([...RUNTIME_MATRICES, ...RUNTIME_VECTORS, "neighborScale"]);
   if (sourceTensors.some(({ name }) => !expected.has(name)) ||
       expected.size !== sourceTensors.length) {
     throw new Error("promoted hierarchical-tree tensor layout is incompatible with this runtime");
@@ -65,7 +65,8 @@ export function runtimeTensorLayout(model) {
   const compactFeatures = runtimeTreeFeatureLayout(hashBuckets, model.featureVersion);
   const omittedRows = unreachableTreeFeatureRows(hashBuckets, model.featureVersion);
   let offset = 0;
-  return RUNTIME_TENSOR_ORDER.map((name) => {
+  return [...RUNTIME_MATRICES, ...RUNTIME_VECTORS].map((name, index) => {
+    if (index === RUNTIME_MATRICES.length) offset = 0;
     const source = tensors.get(name);
     if (!source) throw new Error(`promoted hierarchical-tree model is missing ${name}`);
     const sourceRanges = name === "featureEmbedding"
@@ -74,43 +75,33 @@ export function runtimeTensorLayout(model) {
     const length = name === "featureEmbedding"
       ? compactFeatures.inputSize * hidden
       : source.length;
-    const transpose = transposedShape(model, name);
+    const matrix = index < RUNTIME_MATRICES.length;
     const quads = quadShape(model, name);
-    const shape = transpose ?? quads;
-    if (shape && shape[0] * shape[1] !== length) {
+    if (quads && quads[0] * quads[1] !== length) {
       throw new Error(`invalid runtime matrix shape for ${name}`);
     }
-    if (quads && quads[0] % 4) {
-      throw new Error(`runtime tensor ${name} needs a multiple of four output units`);
+    if (quads && quads[1] % 4) {
+      throw new Error(`runtime tensor ${name} needs a multiple of four input units`);
     }
-    const tensor = { name, offset, length, scale: source.scale, sourceRanges, transpose, quads };
-    offset += length;
+    const storedLength = quads ? Math.ceil(quads[0] / 4) * 4 * quads[1] : Math.ceil(length / 4) * 4;
+    const tensor = { name, matrix, offset, length, storedLength, scale: source.scale, sourceRanges, quads };
+    offset += storedLength;
     return tensor;
   });
 }
 
-// The shader reads these [rows][columns] matrices with the row (output unit)
-// varying across adjacent threads. The runtime buffer stores them column-major
-// so those threads read adjacent weights; values and summation order are
-// unchanged.
-function transposedShape(model, name) {
-  const hidden = model.hiddenSize;
-  if (name === "stateInput" || name === "stateGate") return [hidden, hidden];
-  if (name === "stateMix") return [hidden, hidden * 2];
-  if (name === "output") return [model.outputSize, model.architecture.classifierDimensions];
-  return undefined;
-}
-
-// The classifier and auxiliary heads compute four output units per thread.
-// Their [rows][columns] matrices are stored as [rows / 4][columns][4], so a
-// thread reads its four units' weights for one input in a single vec4 load
-// and walks one contiguous run of the buffer. Values and summation order are
-// unchanged.
+// The shader computes four output units per thread. These [rows][columns]
+// matrices are stored as [rows / 4][columns][4], with zeros for missing rows,
+// so that a 4 by 4 tile times four inputs gives four units.
 function quadShape(model, name) {
   const hidden = model.hiddenSize;
+  const classifier = model.architecture.classifierDimensions;
   const auxiliary = model.architecture.auxiliaryStates.length;
-  if (name === "classifierInput") return [model.architecture.classifierDimensions, hidden * 2 + auxiliary];
+  if (name === "stateInput" || name === "stateGate") return [hidden, hidden];
+  if (name === "stateMix") return [hidden, hidden * 2];
+  if (name === "classifierInput") return [classifier, hidden * 2 + auxiliary];
   if (name === "auxiliaryOutput") return [auxiliary, hidden * 2];
+  if (name === "output") return [model.outputSize, classifier];
   return undefined;
 }
 
